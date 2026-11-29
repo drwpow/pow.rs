@@ -1,6 +1,7 @@
 caseSensitive: true
 dictionaries:
   - EN_US
+  - bash
   - css
   - companies
   - html
@@ -9,71 +10,60 @@ dictionaries:
   - node
   - npm
   - typescript
+
 ignorePaths:
   - src/data/tierlist.json
   - src/scripts/3d.js
+
 ignoreRegExpList:
-  - /@[A-Za-z0-9-_]+/
+  - /@[A-Za-z0-9-_]+/ # ignore hashtags
+  - /^[A-Z][a-z]+$/ # ignore simple proper nouns
+
 words:
-  - Adelson
-  - Afterbox
-  - Albers
   - agnoster
   - acquihire
   - acquihired
-  - Amador
-  - Ayana
+  - artforms
   - antialiasing
   - APCA
   - aquihire
+  - astroturf
+  - astroturfing
+  - Ayana
   - Banack
   - Bazel
-  - Berners
-  - Betaworks
-  - Betteridge
-  - Botez
+  - backoffice
+  - blackboxed
   - Bundlesize
   - bundlesize
   - buzzworthy
-  - Campistron
   - convo
-  - Coyier
+  - corndog
   - creds
   - cringingly
-  - Crutchley
   - cssnext
-  - D’Arcy
-  - Dalbin
-  - Dalton
+  - d’être
   - devs
   - Digg
   - dogshit
+  - Doofus
   - downvote
-  - Döhren
-  - Draplin
-  - Drasner
   - Dribbble
-  - Durko
-  - Dylon
+  - dumbass
   - ecommerce
   - fanbase
-  - Fayr
-  - Fernández
   - Fontsmith
   - Fontstand
   - FOUC
   - Friendish
-  - Fuzzco
+  - frontload
   - gatekept
   - Gimbel
   - Giphy
-  - Grilli
-  - Gumroad
-  - Gwenyth
-  - Hayao
-  - Healey
+  - Hànzi
   - hermeticity
   - HTMLWG
+  - hotload
   - hoverable
   - Hypnerotomachia
   - ICYMI
@@ -85,94 +75,62 @@ words:
   - Kupferschmidt
   - Ibram
   - influencers
-  - Lexie
+  - inlinesvg
   - lqip
   - LQIP
-  - Lubalin
   - janky
-  - Jarret
   - JAWSDB
-  - Kemar
-  - Klim
-  - Koppers
-  - Kyra
   - laggy
-  - Laravel
-  - Larkin
   - Lightspeed
-  - Maag
-  - Mata
-  - Merch
-  - MCKL
   - mailgun
-  - Mendelson
   - mentee
-  - Miyazaki
-  - Muscarella
-  - Mordor
-  - Mortensen
+  - merch
+  - navigations
+  - necromance
   - networkidle
-  - Nubank
+  - neverending
   - OKLAB
   - OKLCH
   - OOCSS
   - Optimo
+  - oapi
   - overengineered
+  - overengineering
   - Qwik
-  - Paltrow
+  - parallelizable
   - paywalled
+  - performantly
   - Playtype
   - Pngcrush
   - PNGOUT
-  - Poliphili
   - postgres
-  - Preethi
   - psql
   - roastery
-  - Sagmeister
-  - Sambrato
-  - Schott
   - screencap
-  - Seifer
-  - Sharptype
-  - Shaolin
-  - Siri
+  - sisyphean
   - Skypack
   - SMACSS
-  - Starlark
-  - Steinberg
-  - Stratigakis
-  - Ström
   - stylability
-  - Sudtipos
+  - teleporting
   - Teleportal
   - Thanasi
-  - Thom
-  - Tibaldi
   - tierlist
   - Turbopack
   - Turborepo
   - Typofonderie
   - Typographica
   - underengineered
+  - Unga Bunga
   - unga bunga
-  - Urkel
   - Uppal
   - upvote
   - Vaynerchuk
-  - Vjeux
-  - Wayans
   - wayfinding
   - webdev
   - webpack
   - webpacks
   - WCAG
   - Witag
-  - Wonka
   - WYSIWYG
   - wysiwyg
   - xxxxl
-  - Yorke
-  - Zack
-  - Zeit
-  - Zopfli

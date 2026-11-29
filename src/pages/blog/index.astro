@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import BlogPost from "../../components/BlogPost.astro";
 import Head from "../../components/Head.astro";
 import Nav from "../../components/Nav.astro";
+import { SKULL_COLORS } from '../../styles/brand-colors.js'
 
 const allPosts = await getCollection("blog");
 const posts = allPosts
@@ -12,7 +13,7 @@ const posts = allPosts
 
 <html lang="en-us">
   <head>
-    <Head title="blog" />
+    <Head title="blog" color={SKULL_COLORS[2]} />
     <style lang="scss">
       .blog-wrapper {
         padding-left: 1.5rem;

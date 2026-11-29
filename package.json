@@ -10,22 +10,26 @@
     "dev": "astro dev",
     "build": "astro build",
     "lint": "pnpm run \"/^lint:.*/\"",
-    "lint:js": "biome check src --log-level=none",
+    "lint:js": "oxlint",
+    "lint:js:fix": "oxlint",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
     "lint:spell": "cspell src",
     "format": "biome format --write src"
   },
   "dependencies": {
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0",
     "three": "^0.184.0"
   },
   "devDependencies": {
-    "@astrojs/mdx": "^8.1.0",
+    "@astrojs/mdx": "^8.1.6",
     "@astrojs/rss": "^4.0.19",
-    "@astrojs/sitemap": "^3.7.4",
-    "@biomejs/biome": "^2.5.15",
-    "astro": "^7.4.0",
+    "@astrojs/sitemap": "^3.7.6",
+    "astro": "^7.4.13",
     "colorjs.io": "^0.7.1",
-    "cspell": "^10.4.0",
-    "prettier": "^3.9.10",
-    "sass": "^1.105.2"
-  }
+    "cspell": "^10.6.0",
+    "sass": "^1.108.2"
+  },
+  "packageManager": "pnpm@12.23.0"
 }
