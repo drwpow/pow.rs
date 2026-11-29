@@ -22,7 +22,7 @@ evolved into a manager of all your front-end code (either intentionally or by th
 
 <figure><img src="/assets/posts/getting-started-with-webpack/old-way.png" style="background:#fff"><figcaption>The old task runner way: your markup, styles, and JavaScript are isolated. You must manage each separately, and it’s your job to make sure everything gets to production properly.</figcaption></figure>
 
-A task runner such as _Gulp_ can handle many different preprocessers and transpilers, but in all
+A task runner such as _Gulp_ can handle many different preprocessors and transpilers, but in all
 cases, it will take a source _input_ and crunch it into a compiled _output_. However, it does this
 on a case-by-case basis with no concern for the system at large. That is the burden of the
 developer: to pick up where the task runner left off and find the proper way for all these moving

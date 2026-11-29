@@ -348,7 +348,7 @@ you’re interested in this general subject, see _Interaction of Color_ by Josef
 Managing a typographic system is the same in that **the relative sizes are more important than
 absolute sizes.** Something isn’t a heading because “headings are `32px` and that’s the law.”
 Because as soon as your base size increases to `32px`, headings have to be proportionately bigger to
-match! No, headings are only headings _if_ they’re noticably larger than normal text.
+match! No, headings are only headings _if_ they’re noticeably larger than normal text.
 
 So how do we deal with relationships? We know that a type scale is expressed in steps already, but
 now we have to think in **relative steps** from one size to another. Taking the scale we had before,

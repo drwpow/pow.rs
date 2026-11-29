@@ -316,3 +316,8 @@ math {
   margin: 2em 0;
   width: 100%;
 }
+
+::selection {
+  background-color: var(--color-of-the-day);
+  color: #000;
+}
