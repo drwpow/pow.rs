@@ -1,0 +1,189 @@
+<button-example>
+  <div class="transform-container">
+    <div class="button">
+      <div class="button-bg" />
+      <div class="button-slide" />
+      <div class="button-inner">Hover Me</div>
+      <div class="button-cutout" />
+    </div>
+
+    <div class="browser">
+      <div class="browser-top">
+        <div class="browser-a" />
+        <div class="browser-b" />
+        <div class="browser-c" />
+      </div>
+      <div class="browser-window" />
+      <div class="browser-bottom" />
+    </div>
+  </div>
+
+  <div class="controls">
+    <label>
+      Rotation
+      <input type="range" min="-45" max="45" value="0" />
+    </label>
+  </div>
+</button-example>
+
+<script>
+  class ButtonExample extends HTMLElement {
+    connectedCallback() {
+      const range = this.querySelector("input[type=range]");
+      range?.addEventListener("input", (evt) => {
+        this.querySelector(".transform-container").style.setProperty(
+          "transform",
+          `rotateY(${evt.target.value}deg)`,
+        );
+      });
+    }
+  }
+  customElements.define("button-example", ButtonExample);
+</script>
+
+<style>
+  .transform-container {
+    min-height: 20rem;
+    margin-inline: auto;
+    perspective: 1000px;
+    pointer-events: none;
+    transform: rotateY(0deg);
+    transform-origin: center center;
+    transform-style: preserve-3d;
+    width: 30rem;
+  }
+
+  .browser {
+    --browser-chrome: rgb(20% 20% 20%);
+
+    width: 30rem;
+    transform: rotateX(10deg);
+    transform-origin: 50% 50%;
+    transform-style: preserve-3d;
+    position: absolute;
+    z-index: 100;
+  }
+
+  .browser-bottom,
+  .browser-top {
+    background: var(--browser-chrome);
+    height: 1.5rem;
+  }
+
+  .browser-top {
+    border-radius: 1rem 1rem 0 0;
+    padding-inline: 0.75rem;
+    display: flex;
+    gap: 0.25rem;
+    align-items: center;
+  }
+
+  .browser-a,
+  .browser-b,
+  .browser-c {
+    height: 0.5rem;
+    width: 0.5rem;
+    border-radius: 50%;
+    background-color: rgb(0% 70% 50%);
+  }
+
+  .browser-a {
+    background-color: rgb(100% 40% 60%);
+  }
+
+  .browser-b {
+    background-color: rgb(100% 95% 15%);
+  }
+
+  .browser-window {
+    border-inline: 2px solid var(--browser-chrome);
+    min-height: 12rem;
+    padding-block: 2rem;
+  }
+
+  .browser-bottom {
+    border-radius: 0 0 1rem 1rem;
+  }
+
+  .button {
+    display: flex;
+    margin-inline: auto;
+    height: 3rem;
+    transform: rotateX(10deg) translateZ(0);
+    transform-origin: 50% 50%;
+    transform-style: preserve-3d;
+    position: relative;
+    top: 8rem;
+    z-index: 1;
+    width: 10rem;
+  }
+
+  .button-cutout {
+    outline: 20px solid rgb(15% 15% 15%);
+    border-radius: 10rem;
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+  }
+
+  .button-bg,
+  .button-slide {
+    background: rgb(0% 40% 100%);
+    height: 5rem;
+    left: -1rem;
+    position: absolute;
+    top: -2rem;
+    transform: translateZ(-100px);
+    width: 12rem;
+  }
+
+  .button-slide {
+    animation: slide 3s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+    background: rgb(0% 30% 80%);
+    transform: translateZ(-50px);
+    height: 4rem;
+    top: -1rem;
+  }
+
+  @keyframes slide {
+    0%,
+    100% {
+      transform: translateX(-125%) translateZ(-50px);
+    }
+    50% {
+      transform: translateX(0%) translateZ(-50px);
+    }
+  }
+
+  .button-inner {
+    align-items: center;
+    color: rgb(100% 100% 100%);
+    display: flex;
+    font-family: system-ui, sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    height: 100%;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+  }
+
+  .controls {
+    padding-block: 4rem;
+    position: relative;
+    z-index: 10;
+    background: rgb(0% 0% 0%/0.75);
+  }
+
+  .controls label {
+    align-items: center;
+    display: flex;
+    font-size: 0.875rem;
+    flex-direction: column;
+    gap: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+  }
+</style>

@@ -1,0 +1,58 @@
+<div class="wrapper">
+  <button class="btn" type="button">
+    <div class="btn-slide" />
+    <div class="btn-inner">Hover Me</div>
+  </button>
+</div>
+
+<style>
+  .wrapper {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    margin-block: 4rem;
+  }
+
+  .btn {
+    background: rgb(0% 40% 100%);
+    border: none;
+    border-radius: 2rem;
+    color: rgb(100% 100% 100%);
+    cursor: pointer;
+    font-family: system-ui, sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    height: 2rem;
+    isolation: isolate;
+    line-height: 1;
+    overflow: hidden;
+    padding-inline: 0.875rem;
+    transform: translateZ(0);
+
+    &:focus-visible {
+      outline: 1px solid rgb(0% 40% 100%);
+      outline-offset: 2px;
+    }
+
+    &:hover .btn-slide,
+    &:focus-visible .btn-slide {
+      transform: translateX(100%);
+    }
+  }
+
+  .btn-inner {
+    position: relative;
+    z-index: 2;
+  }
+
+  .btn-slide {
+    background-color: rgb(0% 30% 80%);
+    height: 100%;
+    position: absolute;
+    right: 100%;
+    top: 0;
+    transition: transform 100ms cubic-bezier(0, 0.5, 0.5, 1);
+    width: 100%;
+    z-index: 1;
+  }
+</style>

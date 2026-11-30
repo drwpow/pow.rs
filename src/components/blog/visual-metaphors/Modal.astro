@@ -1,0 +1,379 @@
+---
+const { variant = "paper" } = Astro.props;
+---
+
+<modal-example>
+  <div
+    class:list={[
+      "transform-container",
+      variant === "paper" && "transform-container--paper",
+      variant === "piano" && "transform-container--piano",
+    ]}
+  >
+    <div
+      class:list={[
+        "modal",
+        variant === "paper" && "modal--paper",
+        variant === "piano" && "modal--piano",
+      ]}
+    >
+      <div class="modal-header">
+        <div class="modal-close">✕</div>
+      </div>
+      <div class="modal-body">
+        <div class="modal-body-inner">
+          <p>
+            <span>xxxxxxxxxxxx</span> <span>xxxxxxx</span>{" "}
+            <span>xxxxxxxxxxxxxxxx</span> <span>xxxxxxxxxx</span>{" "}
+            <span>xxxxx</span> <span>xxxx</span> <span> xxxxxx</span>
+          </p>
+          <p>
+            <span>xxxxxxx</span> <span>xxxx</span> <span>xxxxxxx</span>{" "}
+            <span>xxxxx</span> <span>xxxxxx</span> <span>xxxxxxxx</span>{" "}
+            <span>xxxxxxxx</span> <span>xxxxx</span> <span>xxxxx</span>{" "}
+            <span>xxxx</span> <span>xxxxxx</span>
+          </p>
+          <p>
+            <span>xxxxx</span> <span>xxx</span> <span>xxxx</span>{" "}
+            <span>xxxx</span> <span>xxxxxxxxx</span> <span>xxxxxx</span>{" "}
+            <span>xxx</span> <span>xxxx</span> <span>xxxx</span>{" "}
+            <span>xxxxxx</span> <span>xxxxxxxx</span>
+          </p>
+          <p>
+            <span>xxxxxx</span> <span>xxxx</span> <span>xxxxx</span>{" "}
+            <span>xxxx</span> <span>xxxxxx</span> <span>xxxxxxx</span>{" "}
+            <span>xxxxxx</span> <span>xxxx</span> <span>xxx</span>{" "}
+            <span>xx</span> <span>xxxxxxxxxxxx</span>
+          </p>
+        </div>
+      </div>
+      <div class="modal-footer"></div>
+      <div class="modal-scroll modal-scroll--a">
+        <div class="modal-scroll-inner" />
+      </div>
+      <div class="modal-scroll modal-scroll--b">
+        <div class="modal-scroll-inner" />
+      </div>
+      <div class="modal-scroll modal-scroll--c">
+        <div class="modal-scroll-inner" />
+      </div>
+      <div class="modal-scroll modal-scroll--d">
+        <div class="modal-scroll-inner" />
+      </div>
+      <div class="modal-scroll-bar modal-scroll-bar--a" />
+      <div class="modal-scroll-bar modal-scroll-bar--b" />
+    </div>
+
+    <div
+      class:list={[
+        "browser",
+        variant === "paper" && "browser--paper",
+        variant === "piano" && "browser--piano",
+      ]}
+    >
+      <div class="browser-top">
+        <div class="browser-a" />
+        <div class="browser-b" />
+        <div class="browser-c" />
+      </div>
+      <div class="browser-window" />
+      <div class="browser-bottom" />
+    </div>
+  </div>
+
+  <div class="controls">
+    <label>
+      Rotation
+      <input type="range" min="-45" max="45" value="0" />
+    </label>
+  </div>
+</modal-example>
+
+<script>
+  class ModalExample extends HTMLElement {
+    connectedCallback() {
+      const range = this.querySelector("input[type=range]");
+      range?.addEventListener("input", (evt) => {
+        this.querySelector(".transform-container").style.setProperty(
+          "transform",
+          `rotateY(${evt.target.value}deg)`,
+        );
+      });
+    }
+  }
+  customElements.define("modal-example", ModalExample);
+</script>
+
+<style>
+  .transform-container {
+    min-height: 30rem;
+    margin-inline: auto;
+    perspective: 1000px;
+    pointer-events: none;
+    transform: rotateY(0deg);
+    transform-origin: center center;
+    transform-style: preserve-3d;
+    width: 30rem;
+  }
+
+  .transform-container--piano {
+    min-height: 25rem;
+  }
+
+  .browser {
+    --browser-chrome: rgb(20% 20% 20%);
+
+    width: 30rem;
+    transform: rotateX(10deg);
+    transform-origin: 50% 50%;
+    transform-style: preserve-3d;
+    position: absolute;
+    z-index: 100;
+  }
+
+  .browser-bottom,
+  .browser-top {
+    background: var(--browser-chrome);
+    height: 1.5rem;
+  }
+
+  .browser-top {
+    border-radius: 1rem 1rem 0 0;
+    padding-inline: 0.75rem;
+    display: flex;
+    gap: 0.25rem;
+    align-items: center;
+  }
+
+  .browser-a,
+  .browser-b,
+  .browser-c {
+    height: 0.5rem;
+    width: 0.5rem;
+    border-radius: 50%;
+    background-color: rgb(0% 70% 50%);
+  }
+
+  .browser-a {
+    background-color: rgb(100% 40% 60%);
+  }
+
+  .browser-b {
+    background-color: rgb(100% 95% 15%);
+  }
+
+  .browser-window {
+    border-inline: 2px solid var(--browser-chrome);
+    min-height: 20rem;
+    padding-block: 2rem;
+  }
+
+  .browser-bottom {
+    border-radius: 0 0 1rem 1rem;
+  }
+
+  .modal {
+    color: rgb(20% 20% 20%);
+    display: flex;
+    flex-direction: column;
+    left: 5rem;
+    position: absolute;
+    top: 0;
+    transform: rotateX(10deg) translateZ(-300px);
+    transform-origin: 50% 50%;
+    transform-style: preserve-3d;
+    width: 20rem;
+  }
+
+  .modal--paper {
+    animation: paper 3s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+  }
+
+  @keyframes paper {
+    0%,
+    100% {
+      transform: rotateX(10deg) translateZ(-300px) translateY(0);
+    }
+    50% {
+      transform: rotateX(10deg) translateZ(-300px) translateY(-50%);
+    }
+  }
+
+  .modal--piano .modal-header {
+    transform: translateY(0.125rem) translateZ(10px);
+  }
+
+  .modal--piano .modal-footer {
+    transform: translateZ(10px);
+  }
+
+  .modal--piano .modal-body {
+    height: 15rem;
+    overflow-y: hidden;
+  }
+
+  .modal--piano .modal-body-inner {
+    animation: piano 3s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+  }
+
+  @keyframes piano {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-55%);
+    }
+  }
+
+  .modal--piano .modal-scroll {
+    background-color: rgb(70% 70% 70%);
+    border-radius: 50%;
+    display: block;
+    height: 2rem;
+    left: 0;
+    position: absolute;
+    top: 1rem;
+    transform: rotateY(90deg);
+    transform-origin: 0 50%;
+    width: 2rem;
+  }
+
+  .modal--piano .modal-scroll-inner {
+    animation: scrollSpin 3s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+    background: rgb(10% 10% 10%);
+    display: block;
+    height: 2px;
+    top: 50%;
+    position: absolute;
+    transform: translateY(-1px);
+    transform-style: preserve-3d;
+    width: 100%;
+  }
+
+  .modal--piano .modal-scroll--b .modal-scroll-inner,
+  .modal--piano .modal-scroll--d .modal-scroll-inner {
+    animation: scrollSpinRight 3s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+  }
+
+  @keyframes scrollSpin {
+    0%,
+    100% {
+      transform: rotateZ(0deg);
+    }
+    50% {
+      transform: rotateZ(360deg);
+    }
+  }
+
+  @keyframes scrollSpinRight {
+    0%,
+    100% {
+      transform: rotateZ(0deg);
+    }
+    50% {
+      transform: rotateZ(-360deg);
+    }
+  }
+
+  .modal--piano .modal-scroll--c,
+  .modal--piano .modal-scroll--d {
+    bottom: 1rem;
+    top: auto;
+  }
+
+  .modal--piano .modal-scroll--b,
+  .modal--piano .modal-scroll--d {
+    left: auto;
+    right: 0;
+    transform: rotateY(-90deg);
+    transform-origin: 100% 50%;
+  }
+
+  .modal--piano .modal-scroll-bar {
+    background: linear-gradient(
+      to bottom,
+      rgb(100% 100% 100%) 40%,
+      rgb(100% 100% 100%) 50%,
+      rgb(60% 60% 60%) 80%
+    );
+    display: block;
+    height: 2rem;
+    left: 0;
+    position: absolute;
+    top: 1rem;
+    transform: translateZ(-1rem);
+    width: 100%;
+  }
+
+  .modal--piano .modal-scroll-bar--b {
+    top: auto;
+    bottom: 1rem;
+  }
+
+  .modal-close {
+    font-size: 0.875rem;
+  }
+
+  .modal-footer,
+  .modal-header {
+    align-items: center;
+    background: rgb(100% 100% 100%);
+    display: flex;
+    justify-content: flex-end;
+    height: 2rem;
+    padding-inline: 0.75rem;
+  }
+
+  .modal-header {
+    border-radius: 0.75rem 0.75rem 0 0;
+    border-bottom: 1px solid rgb(80% 80% 80%);
+  }
+
+  .modal-body {
+    background-color: rgb(100% 100% 100%);
+    line-height: 1.5;
+    padding-inline: 1.5rem;
+    user-select: none;
+  }
+
+  .modal-body span {
+    color: transparent;
+    display: inline-block;
+    position: relative;
+
+    &::after {
+      background: rgb(75% 75% 75%);
+      border-radius: 2rem;
+      content: "";
+      display: block;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 0.5rem;
+    }
+  }
+
+  .modal-footer {
+    border-radius: 0 0 0.75rem 0.75rem;
+    border-top: 1px solid rgb(80% 80% 80%);
+  }
+
+  .controls {
+    padding-block: 4rem;
+    position: relative;
+    z-index: 10;
+    background: rgb(0% 0% 0%/0.75);
+  }
+
+  .controls label {
+    align-items: center;
+    display: flex;
+    font-size: 0.875rem;
+    flex-direction: column;
+    gap: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+  }
+</style>

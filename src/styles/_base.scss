@@ -281,6 +281,10 @@ figcaption {
   font-size: var(--d1);
   font-style: italic;
   line-height: 1.75;
+
+  p:last-child {
+    margin-bottom: 0;
+  }
 }
 
 hr {

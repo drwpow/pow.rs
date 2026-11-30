@@ -1,0 +1,96 @@
+---
+title: Visual metaphors
+description: Why design-to-code is (still) hard. Even with magic bots.
+pubDate: 2026-11-29
+categories: [design, dev]
+---
+
+import ModalPerspective from "../../components/blog/visual-metaphors/Modal.astro";
+import ButtonInteractive from "../../components/blog/visual-metaphors/ButtonInteractive.astro";
+import ButtonPerspective from "../../components/blog/visual-metaphors/ButtonPerspective.astro";
+
+“Do you ever think about whether modals should follow a sheet of paper sliding metaphor, or a [Piano roll](https://en.wikipedia.org/wiki/Piano_roll) metaphor” I ask someone at a party. A nervous expression forms on their face, as their eyes begin rapidly scanning for the exit. Since I’ve been scolded for trying to talk about these topics in normal settings with neurotypical people, I’m forced to talk about them here: _what metaphors do UI employ?_
+
+I think about it constantly. And I feel so alone, even when working with other UI experts. No, really, once you see it, you’ll start thinking of it, too. Consider the humble modal, a dialog popup that takes over the screen, that can sometimes present more content that can fit. One of the longest-standing debates comes from how overscroll is handled:
+
+#### 1. Sheet of paper (Twitter Bootstrap, BaseUI)
+
+<ModalPerspective variant="paper" />
+
+#### 2. Piano roll (shadcn)
+
+<ModalPerspective variant="piano" />
+
+This _matters_ because when you’re creating UI that draws from a user’s real-world experience, you can sidestep an incredible amount of friction and frustration. Asking “if I had to build this in the real world, how would I make this?” “Would this be a smart way to engineer this, or brittle and overly complex?”
+
+In the paper-vs-piano-roll debate, it’s clear that the paper is the better-engineered case, as it is not only more mindful of a real-world parallel, it also has fewer “mechanisms” that can break, including nested scroll, more finicky alignment of the top and bottom bars, and the annoyance of introducing a concept of “scroll focus” (scroll only works if a user’s cursor is inside the modal, otherwise, it feels broken).
+
+But that’s just one example, let’s consider the humble button:
+
+## Example 2: Button
+
+Hover over this button, and you’ll see a really simple “swipe” animation:
+
+<ButtonInteractive />
+
+Now, what’s needed to make this possible? Well, it’s actually horrifying when you unpack it:
+
+<ButtonPerspective />
+
+We’ve actually destroyed the metaphor of a physical push button that should have depth and physicality, with a simple sliding hover effect. There is no way to make a real-life button do this, without turning this button into a cutout, and creating space behind it where paper can slide around. But this is not a button one can “push” anymore, it just became a sort of labeled window.
+
+Mind you, this isn’t some form of design purism; <strong>it’s confusing your users.</strong> Whether your users recognize it or not, their lizard brains (all of ours, really—we all have the same lizard brains) are maxed out trying to translate these billions of pixels into images and words (no, not the Dream Theater album), and all the animations are trying to point to some [real-world principle of physics](/blog/animation-easings). Users are _still_ using their lifetime of experiences, because that’s how brains always work.
+
+<figure>
+  <img
+    src="/assets/posts/visual-metaphors/button-led.webp"
+    alt="Picture of Qanba LED-illuminated arcade button"
+  />
+  <figcaption>
+    Real-world buttons can light up. They can push in. They can be
+    brightly-colored, or dull, and can even contain labels. But in my nearly 40
+    years alive, I’ve never seen a button with paper sliding around inside it.
+  </figcaption>
+</figure>
+
+## The tax on design-to-code
+
+But beyond merely confusing for _your_ users, it’s actually worse for the internet, and worse for design-to-code tools. Like in the button example, something that feels like an arbitrary decision—“yeah we want it to feel like paper sliding around on hover” is why we still can’t agree on a single frontend framework, or UI kit, to build the internet with. It’s why the ARIA spec still disagrees with HTML5. Every designer is simply not thinking about these things, and slapping arbitrary animations everywhere, and the internet platform suffers from it.
+
+Just imagine what we could accomplish if we could just decide, collectively “you know what? buttons just changing color is fine” and leaving it at that. It would instantly catapult the web platform forward by a decade, if we could just get our shit together, and agree on the common set of visual metaphors.
+
+And if you disagree—if you want to design special snowflake interactions that defy the laws of physics—then I wish you many (many) sleepless nights fighting with your agent, and realizing you have to (yet again) build your design system from scratch because you have Strong Opinions™ about card animations.
+
+## Beyond skeumorphism
+
+<figure>
+  <img
+    src="/assets/posts/visual-metaphors/ios6-books.jpg"
+    alt="screenshot of iOS6’s Books app, in all its woodgrained glory"
+  />
+  <figcaption>
+    Say what you will about the overdone woodgrain texture. But there’s
+    something to be said that even if you took away the words, 9/10 people would
+    probably guess “this is a list of ebooks” if you showed them this screenshot
+    out of context, because there’s a visual metaphor of a bookshelf here.
+  </figcaption>
+</figure>
+
+Skeumorphism at some point became a dirty word when Scott Forstall fell from grace and Jony Ive threw out the green felt, leather textures, and page turning effects in the ultra-minimalism of iOS 7. But although UI has evolved, and the average human can operate an Apple device in 2026 without [the metallic textures responding to tilt](https://www.youtube.com/shorts/c9X7D87uJ7Q), doesn’t mean that we’re out of the woods yet. We’re still in the stone ages of UI design, and we’re still fighting against millions of years of lizard brain evolution, and will be for a long time.
+
+Your users don’t magically understand that that blue rounded rectangle is a button just because you whispered its name secretly in your office, or you set `className="btn"` in the code. The way it responds—the way it pushes, pulls, and plays with the user—determines what they make of it. And users are still going to associate a UI button with a real-world pushbutton, like the one on their car dashboard ([the ones that are left, anyway](https://www.theturnsignalblog.com/the-rise-of-touch-screens-in-cars-explained/)).
+
+If you won’t listen to me, then listen to Google’s Design team create the world’s most popular design system, <i>Material</i>, that powers Android (the world’s most popular OS) and their entire product suite. No, really—even if you’ve think you’ve seen this video before, watch it again, in 2026, with fresh eyes. I think there are (still) lessons here we haven’t learned yet. Because this is what it means to dig deep into the visual metaphors you’re creating (or failing to).
+
+<div class="yt">
+  <iframe
+    width="1280"
+    height="720"
+    src="https://www.youtube-nocookie.com/embed/rrT6v5sOwJg?si=T5DtKARzh8LMlUAK"
+    title="YouTube video player"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen
+  ></iframe>
+</div>
