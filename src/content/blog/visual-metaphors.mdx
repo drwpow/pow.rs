@@ -11,7 +11,7 @@ import ButtonPerspective from "../../components/blog/visual-metaphors/ButtonPers
 
 “Do you ever think about whether modals should follow a sheet of paper sliding metaphor, or a [Piano roll](https://en.wikipedia.org/wiki/Piano_roll) metaphor” I ask someone at a party. A nervous expression forms on their face, as their eyes begin rapidly scanning for the exit. Since I’ve been scolded for trying to talk about these topics in normal settings with neurotypical people, I’m forced to talk about them here: _what metaphors do UI employ?_
 
-I think about it constantly. And I feel so alone, even when working with other UI experts. No, really, once you see it, you’ll start thinking of it, too. Consider the humble modal, a dialog popup that takes over the screen, that can sometimes present more content that can fit. One of the longest-standing debates comes from how overscroll is handled:
+I think about it constantly. And I feel so alone, even when working with other UI experts. No, really—once you see it, you’ll start thinking of it, too. And ruining as many parties as I have. Consider the humble modal, a dialog popup that takes over the screen, that can sometimes present more content that can fit. One of the longest-standing debates comes from how overscroll is handled:
 
 #### 1. Sheet of paper (Twitter Bootstrap, BaseUI)
 
@@ -37,7 +37,7 @@ Now, what’s needed to make this possible? Well, it’s actually horrifying whe
 
 <ButtonPerspective />
 
-We’ve actually destroyed the metaphor of a physical push button that should have depth and physicality, with a simple sliding hover effect. There is no way to make a real-life button do this, without turning this button into a cutout, and creating space behind it where paper can slide around. But this is not a button one can “push” anymore, it just became a sort of labeled window.
+We’ve destroyed the metaphor of a physical push button, because this is no longer “pushable.” This is some sort of cursed, motorized shadowbox with glass on top. This is a thing you can make, sure (I’ve seen this on multiple real-world sites). But this is no longer a “button.”
 
 Mind you, this isn’t some form of design purism; <strong>it’s confusing your users.</strong> Whether your users recognize it or not, their lizard brains (all of ours, really—we all have the same lizard brains) are maxed out trying to translate these billions of pixels into images and words (no, not the Dream Theater album), and all the animations are trying to point to some [real-world principle of physics](/blog/animation-easings). Users are _still_ using their lifetime of experiences, because that’s how brains always work.
 
@@ -55,9 +55,9 @@ Mind you, this isn’t some form of design purism; <strong>it’s confusing your
 
 ## The tax on design-to-code
 
-But beyond merely confusing for _your_ users, it’s actually worse for the internet, and worse for design-to-code tools. Like in the button example, something that feels like an arbitrary decision—“yeah we want it to feel like paper sliding around on hover” is why we still can’t agree on a single frontend framework, or UI kit, to build the internet with. It’s why the ARIA spec still disagrees with HTML5. Every designer is simply not thinking about these things, and slapping arbitrary animations everywhere, and the internet platform suffers from it.
+But beyond merely confusing for _your_ users, it’s actually worse for the internet, and worse for design-to-code tools. Like in the button example, something that feels like an arbitrary decision—“yeah we want it to feel like paper sliding around on hover” is why we still can’t agree on a single frontend framework, or UI kit, to build the internet with. Just a decision that feels innocuous at first, requires you to completely refactor a previously-simple button, and account for the fact that this sliding layer actually carries a deceptive amount of complexity with it.
 
-Just imagine what we could accomplish if we could just decide, collectively “you know what? buttons just changing color is fine” and leaving it at that. It would instantly catapult the web platform forward by a decade, if we could just get our shit together, and agree on the common set of visual metaphors.
+Multiply all these disagreements together, and it’s why the ARIA spec still disagrees with HTML5 on what UI controls are called. The word “tab” and “menu” is still, today, almost meaningless because it can refer to dozens of conflicting concepts and interactions. Imagine what we could accomplish if we could just decide, collectively “you know what? buttons just changing color is fine” and leaving it at that. It would instantly catapult the web platform forward by a decade, if we could just get our shit together, and agree on the common set of visual metaphors. Then we wouldn’t need to fork off Base UI to add that one stupid extra `<div>` needed for the sliding animation to work.
 
 And if you disagree—if you want to design special snowflake interactions that defy the laws of physics—then I wish you many (many) sleepless nights fighting with your agent, and realizing you have to (yet again) build your design system from scratch because you have Strong Opinions™ about card animations.
 
@@ -76,11 +76,11 @@ And if you disagree—if you want to design special snowflake interactions that 
   </figcaption>
 </figure>
 
-Skeumorphism at some point became a dirty word when Scott Forstall fell from grace and Jony Ive threw out the green felt, leather textures, and page turning effects in the ultra-minimalism of iOS 7. But although UI has evolved, and the average human can operate an Apple device in 2026 without [the metallic textures responding to tilt](https://www.youtube.com/shorts/c9X7D87uJ7Q), doesn’t mean that we’re out of the woods yet. We’re still in the stone ages of UI design, and we’re still fighting against millions of years of lizard brain evolution, and will be for a long time.
+Skeumorphism at some point became a dirty word when Scott Forstall fell from grace and Jony Ive threw out the green felt, leather textures, and page turning effects in the ultra-minimalism of iOS 7. But years later, even though the average human being can operate a volume slider [even if the metallic thumb doesn’t shimmer as they tilt the phone](https://www.youtube.com/shorts/c9X7D87uJ7Q), we’re not out of the woods just yet. We’re still only a couple decades into UI design, fighting an uphill battle against millions of years of lizard brain evolution.
 
-Your users don’t magically understand that that blue rounded rectangle is a button just because you whispered its name secretly in your office, or you set `className="btn"` in the code. The way it responds—the way it pushes, pulls, and plays with the user—determines what they make of it. And users are still going to associate a UI button with a real-world pushbutton, like the one on their car dashboard ([the ones that are left, anyway](https://www.theturnsignalblog.com/the-rise-of-touch-screens-in-cars-explained/)).
+Your users don’t magically understand that that blue rounded rectangle is a button just because you whispered its name secretly in your office, or you set `className="btn"` in the code. The way it responds—the way it pushes, pulls, and plays with the user—determines what they make of it. And users are still going to associate a UI button with a real-world pushbutton, like the one on their car dashboard ([the few that are left, anyway](https://www.theturnsignalblog.com/the-rise-of-touch-screens-in-cars-explained/)).
 
-If you won’t listen to me, then listen to Google’s Design team create the world’s most popular design system, <i>Material</i>, that powers Android (the world’s most popular OS) and their entire product suite. No, really—even if you’ve think you’ve seen this video before, watch it again, in 2026, with fresh eyes. I think there are (still) lessons here we haven’t learned yet. Because this is what it means to dig deep into the visual metaphors you’re creating (or failing to).
+If you won’t listen to me, then listen to Google’s Design team create the world’s most popular design system, <i>Material</i>, that powers the world’s most popular OS, Android, along with the rest of Google’s product suite. Even if you’ve think you’ve seen this video before, watch it again, in 2026, with fresh eyes. I think there are (still) lessons here we haven’t learned yet. Because this is what it means to dig deep into the visual metaphors you’re creating (or failing to).
 
 <div class="yt">
   <iframe
@@ -94,3 +94,5 @@ If you won’t listen to me, then listen to Google’s Design team create the wo
     allowfullscreen
   ></iframe>
 </div>
+
+And after you’ve watched that, can we please, _please_ just agree on [what interactions are called](https://open-ui.org/) so we can finally make design-to-code work after decades of flops?

@@ -4,6 +4,10 @@
       <div class="button-bg" />
       <div class="button-slide" />
       <div class="button-inner">Hover Me</div>
+      <div class="button-overlay button-overlay--a" />
+      <div class="button-overlay button-overlay--b" />
+      <div class="button-overlay button-overlay--c" />
+      <div class="button-overlay button-overlay--d" />
       <div class="button-cutout" />
     </div>
 
@@ -43,24 +47,26 @@
 
 <style>
   .transform-container {
-    min-height: 20rem;
     margin-inline: auto;
+    max-width: 100%;
+    min-height: 20rem;
     perspective: 1000px;
     pointer-events: none;
-    transform: rotateY(0deg);
     transform-origin: center center;
     transform-style: preserve-3d;
+    transform: rotateY(0deg);
     width: 30rem;
   }
 
   .browser {
     --browser-chrome: rgb(20% 20% 20%);
 
-    width: 30rem;
+    max-width: 100%;
     transform: rotateX(10deg);
     transform-origin: 50% 50%;
     transform-style: preserve-3d;
     position: absolute;
+    width: 30rem;
     z-index: 100;
   }
 
@@ -113,13 +119,12 @@
     transform-origin: 50% 50%;
     transform-style: preserve-3d;
     position: relative;
-    top: 8rem;
+    top: 9rem;
     z-index: 1;
-    width: 10rem;
+    width: 37.5%;
   }
 
   .button-cutout {
-    outline: 20px solid rgb(15% 15% 15%);
     border-radius: 10rem;
     height: 100%;
     left: 0;
@@ -128,23 +133,64 @@
     width: 100%;
   }
 
+  .button-overlay {
+    background-color: rgb(15% 15% 15%/0.75);
+    position: absolute;
+    width: 270%;
+  }
+
+  .button-overlay--a {
+    height: 4.5rem;
+    left: -85%;
+    bottom: 100%;
+  }
+
+  .button-overlay--b {
+    bottom: 0;
+    height: 4.5rem;
+    left: -85%;
+    top: 100%;
+  }
+
+  .button-overlay--c {
+    background: radial-gradient(
+      circle at 100% 50%,
+      transparent,
+      transparent 1.5rem,
+      rgb(15% 15% 15%/0.75) 1.5rem
+    );
+    height: 100%;
+    left: -85%;
+    width: 100%;
+  }
+
+  .button-overlay--d {
+    background: radial-gradient(
+      circle at 0% 50%,
+      transparent,
+      transparent 1.5rem,
+      rgb(15% 15% 15%/0.75) 1.5rem
+    );
+    height: 100%;
+    right: -85%;
+    width: 100%;
+  }
+
   .button-bg,
   .button-slide {
     background: rgb(0% 40% 100%);
-    height: 5rem;
-    left: -1rem;
+    height: 200%;
+    left: -12.5%;
     position: absolute;
-    top: -2rem;
+    top: -50%;
     transform: translateZ(-100px);
-    width: 12rem;
+    width: 125%;
   }
 
   .button-slide {
     animation: slide 3s cubic-bezier(0.5, 0, 0.5, 1) infinite;
     background: rgb(0% 30% 80%);
     transform: translateZ(-50px);
-    height: 4rem;
-    top: -1rem;
   }
 
   @keyframes slide {
@@ -162,8 +208,9 @@
     color: rgb(100% 100% 100%);
     display: flex;
     font-family: system-ui, sans-serif;
-    font-size: 1rem;
-    font-weight: 500;
+    font-size: 1.25rem;
+    letter-spacing: 0.0125em;
+    font-weight: 600;
     height: 100%;
     justify-content: center;
     text-align: center;
@@ -184,6 +231,6 @@
     flex-direction: column;
     gap: 0.5rem;
     text-transform: uppercase;
-    letter-spacing: 0.025em;
+    letter-spacing: 0.125em;
   }
 </style>
