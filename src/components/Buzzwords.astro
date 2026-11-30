@@ -1,46 +1,51 @@
 ---
 export interface Props {
-  terms: string[]
+  terms: string[];
 }
 const { terms = [] } = Astro.props;
 
 const TITLE = {
-  aria: 'Accessible Rich Internet Applications (WAI-ARIA)',
-  dtcg: 'W3C Design Tokens Community Group',
-  esm: 'EcmaScript Modules',
-  wcag: 'Web Content Accessibility Guidelines',
-}
+  aria: "Accessible Rich Internet Applications (WAI-ARIA)",
+  dtcg: "W3C Design Tokens Community Group",
+  esm: "EcmaScript Modules",
+  wcag: "Web Content Accessibility Guidelines",
+  vrt: "Visual Regression Testing",
+};
 const FORMAT = {
-  aria: 'ARIA',
-  astro: 'Astro',
-  dtcg: 'DTCG',
-  ds: 'Design Systems',
-  esm: 'ESM',
-  openapi: 'Open API',
-  react: 'React',
-  tokens: 'Design Tokens',
-  ts: 'TypeScript',
-  wcag: 'WCAG',
-  vite: 'Vite',
-}
+  aria: "ARIA",
+  astro: "Astro",
+  dtcg: "DTCG",
+  ds: "Design Systems",
+  esm: "ESM",
+  openapi: "Open API",
+  react: "React",
+  storybook: "Storybook",
+  tokens: "Design Tokens",
+  ts: "TypeScript",
+  wasm: "Wasm",
+  wcag: "WCAG",
+  vite: "Vite",
+  vue: "Vue.js",
+  vrt: "VRT",
+};
 ---
 
-<dt title="Relevant jargon and technologies">Buzzwords<span aria-hidden>*</span></dt>
+<dt title="Relevant jargon and technologies">
+  Buzzwords<span aria-hidden>*</span>
+</dt>
 <dd class="bw">
-  {terms.toSorted((a, b) => (FORMAT[a] ?? a).localeCompare(FORMAT[b] ?? b)).map((term, i) => (
-    <>
-      {i > 0 ? ' • ' : null}
-      {TITLE[term] ? (
-        <abbr class="bw-term" title={TITLE[term]}>{FORMAT[term] ?? term}</abbr>
-      ) : (
-        <span class="bw-term">{FORMAT[term] ?? term}</span>
-      )}
-    </>
-  ))}
+  {terms
+    .toSorted((a, b) => (FORMAT[a] ?? a).localeCompare(FORMAT[b] ?? b))
+    .map((term, i) => (
+      <>
+        {i > 0 ? " • " : null}
+        {TITLE[term] ? (
+          <abbr class="bw-term" title={TITLE[term]}>
+            {FORMAT[term] ?? term}
+          </abbr>
+        ) : (
+          <span class="bw-term">{FORMAT[term] ?? term}</span>
+        )}
+      </>
+    ))}
 </dd>
-
-<style>
-.bw {
-  width: min-content;
-}
-</style>

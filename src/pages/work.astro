@@ -11,12 +11,18 @@ import Nav from "../components/Nav.astro";
     <style>
       .item {
         display: grid;
-        grid-template-columns: 1fr 2fr;
+        grid-template-columns: 1fr;
         grid-column-gap: 4rem;
         margin-block: 4rem;
-        margin-inline: 2.5rem;
-        max-width: 60rem;
-        width: 100%;
+        margin-inline: 1.5rem;
+        max-width: calc(100% - 3rem);
+        width: 60rem;
+
+        @media (width > 750px) {
+          grid-template-columns: 1fr 2fr;
+          margin-inline: 2.5rem;
+          max-width: calc(100% - 5rem);
+        }
 
         h2 {
           font-size: 3rem;
@@ -58,75 +64,485 @@ import Nav from "../components/Nav.astro";
 
     <article class="item">
       <div class="item-col">
-        <h2>Figma</h2>
+        <h2 id="figma">Figma</h2>
         <dl class="item-details">
           <dt>Title</dt>
           <dd>Staff Software Engineer</dd>
           <dt>Time</dt>
           <dd>May 2024–Present</dd>
-          <Buzzwords terms={['aria', 'dtcg', 'ds', 'react', 'tokens', 'ts', 'wcag']} />
+          <Buzzwords
+            terms={["aria", "dtcg", "ds", "react", "tokens", "ts", "wcag"]}
+          />
         </dl>
       </div>
       <div class="item-col">
         <h3>Story</h3>
-        <div style="padding:56.25% 0 0 0;position:relative;"><iframe src="https://player.vimeo.com/video/1025153596?h=495dc7f050&amp;autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;top:0;left:0;width:100%;height:100%;" title="Figma Pattern Library documentation"></iframe></div><script src="https://player.vimeo.com/api/player.js"></script>
+        <div style="padding:56.25% 0 0 0;position:relative;">
+          <iframe
+            src="https://player.vimeo.com/video/1025153596?h=495dc7f050&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+            frameborder="0"
+            allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            style="position:absolute;top:0;left:0;width:100%;height:100%;"
+            title="Figma Pattern Library documentation"
+          ></iframe>
+        </div>
+        <script src="https://player.vimeo.com/api/player.js"></script>
 
-        <p>In 2024, Figma was preparing the launch of <a href="https://www.figma.com/blog/making-the-move-to-ui3-a-guide-to-figmas-next-chapter/" target="_blank">UI3</a>, the most ambitious overhaul of the UI to date. While that was underway, an even scarier deadline loomed: WCAG 2.2 compliance, due Dec 2025, to uphold its domestic government and education contracts, and its international contracts where WCAG is now required.</p>
-        <p>Enter the <a href="https://www.figma.com/blog/figma-pattern-library/" target="_blank">Figma Pattern Library</a> (FPL), which took the designs from UI3, overhauled the implementation to meet WCAG 2.2, and pour in all our collective knowledge into design systems to build Figma’s “first” design system (Figma’s codebase never had a concept of a “design system,” it was basically just a labor of love manually keeping everything in sync across the entire codebase through time-intensive constant manual review).</p>
-        <p>I was brought in as <a href="https://terrazzo.app/" target="_blank">Terrazzo</a>’s creator/maintainer to maintain Figma’s internal design tokens system (which it was built on), and be one of the in-house accessibility experts to build FPL. They created the FPL team upon hiring me, and I was one of the lead engineers overseeing the design system across all products.</p>
+        <p>
+          In 2024, Figma was preparing the launch of{" "}
+          <a
+            href="https://www.figma.com/blog/making-the-move-to-ui3-a-guide-to-figmas-next-chapter/"
+            target="_blank"
+          >
+            UI3
+          </a>
+          , the most ambitious overhaul of the UI to date. While that was
+          underway, an even scarier deadline loomed: WCAG 2.2 compliance, due
+          Dec 2025, to uphold its domestic government and education contracts,
+          and its international contracts where WCAG is now required.
+        </p>
+        <p>
+          Enter the{" "}
+          <a
+            href="https://www.figma.com/blog/figma-pattern-library/"
+            target="_blank"
+          >
+            Figma Pattern Library
+          </a>{" "}
+          (FPL), which took the designs from UI3, overhauled the implementation
+          to meet WCAG 2.2, and pour in all our collective knowledge into design
+          systems to build Figma’s “first” design system (Figma’s codebase never
+          had a concept of a “design system,” it was basically just a labor of
+          love manually keeping everything in sync across the entire codebase
+          through time-intensive constant manual review).
+        </p>
+        <p>
+          I was brought in as{" "}
+          <a href="https://terrazzo.app/" target="_blank">
+            Terrazzo
+          </a>
+          ’s creator/maintainer to maintain Figma’s internal design tokens
+          system (which it was built on), and be one of the in-house
+          accessibility experts to build FPL. They created the FPL team upon
+          hiring me, and I was one of the lead engineers overseeing the design
+          system across all products.
+        </p>
 
         <h4>Result</h4>
         <ol>
-          <li>Figma became the world’s first design tool to meet WCAG 2.2 guidelines with my help (<a href="https://www.figma.com/blog/introducing-screenreader-and-accessibility-features/" target="_blank">post</a>).</li>
-          <li>Figma launched its first Design System that scaled from 3 → 8 products (Design/FigJam/Dev Mode → Slides/Sites/Make/Buzz/Draw and counting!).</li>
-          <li>I helped push the W3C Design Tokens Community Group (DTCG) to <a href="https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/">its first stable version</a> both from being an editor, and helping organize the <a href="https://schema.figma.com/" target="_blank">Schema announcement</a>.</li>
-          <li>Figma Variables can now natively import/export to DTCG thanks to my consultation (<a href="https://forum.figma.com/ask-the-community-7/native-variable-export-feature-47831">post</a>).</li>
+          <li>
+            Figma became the world’s first design tool to meet WCAG 2.2
+            guidelines with my help (
+            <a
+              href="https://www.figma.com/blog/introducing-screenreader-and-accessibility-features/"
+              target="_blank"
+            >
+              post
+            </a>
+            ).
+          </li>
+          <li>
+            Figma launched its first Design System that scaled from 3 → 8
+            products (Design/FigJam/Dev Mode → Slides/Sites/Make/Buzz/Draw and
+            counting!).
+          </li>
+          <li>
+            I helped push the W3C Design Tokens Community Group (DTCG) to{" "}
+            <a href="https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/">
+              its first stable version
+            </a>{" "}
+            both from being an editor, and helping organize the{" "}
+            <a href="https://schema.figma.com/" target="_blank">
+              Schema announcement
+            </a>
+            .
+          </li>
+          <li>
+            Figma Variables can now natively import/export to DTCG thanks to my
+            consultation (
+            <a href="https://forum.figma.com/ask-the-community-7/native-variable-export-feature-47831">
+              post
+            </a>
+            ).
+          </li>
+          <li>
+            FPL has an incredible docs site befitting of Figma’s design system
+            (sadly, internal-only—believe me I tried to open source it)
+          </li>
         </ol>
       </div>
     </article>
 
     <article class="item">
       <div class="item-col">
-        <h2>Open Source</h2>
+        <h2 id="oss">Open Source</h2>
         <dl class="item-details">
           <dt>Title</dt>
           <dd>Creator/maintainer</dd>
           <dt>Time</dt>
           <dd>2016–Present</dd>
-          <Buzzwords terms={['astro', 'ds', 'esm', 'openapi', 'tokens', 'ts', 'webpack', 'vite']} />
+          <Buzzwords
+            terms={[
+              "astro",
+              "ds",
+              "esm",
+              "openapi",
+              "tokens",
+              "ts",
+              "webpack",
+              "vite",
+            ]}
+          />
         </dl>
       </div>
 
       <div class="item-col">
         <h3>Story</h3>
-        <p><img src="/assets/portfolio/astro-homepage-2026.jpg" alt="screenshot of astro.build, taken Nov 2026" /></p>
-        <p>Open source has become what I’m most known for. I’ve been a steady contributor to open source for over a decade, with too many things to list here. But here are some highlights:</p>
+        <p>
+          <img
+            src="/assets/portfolio/astro-homepage-2026.jpg"
+            alt="screenshot of astro.build, taken Nov 2026"
+          />
+        </p>
+        <p>
+          Open source has become what I’m most known for. I’ve been a steady
+          contributor to open source for over a decade, with too many things to
+          list here. But here are some highlights:
+        </p>
         <ol>
           <li>
-            <strong><a href="https://astro.build/" target="_blank">Astro</a>: co-creator</strong> (51M downloads/day)<br />
-            Astro powers millions of sites across the internet. I got the privilege of co-designing it with Fred, Matthew, and Nate. My major contributions were advocating for its JSX-like syntax, shipping RSS day one, and designing/building its styling engine. I had hundreds of bitty contributions, too.
+            <strong>
+              <a href="https://astro.build/" target="_blank">
+                Astro
+              </a>
+              : co-creator
+            </strong>{" "}
+            (51M downloads/day)
+            <br />
+            Astro powers millions of sites across the internet. I got the
+            privilege of co-designing it with Fred, Matthew, and Nate. My major
+            contributions were advocating for its JSX-like syntax, shipping RSS
+            day one, and designing/building its styling engine. I had hundreds
+            of bitty contributions, too.
           </li>
           <li>
-            <strong><a href="https://terrazzo.app/" target="_blank">Terrazzo</a>: creator</strong> (1M downloads/day)<br />
-            As part of my contributions as a <a href="https://www.designtokens.org/">DTCG</a> editor, I needed some fast tooling to support it for design systems infrastructure. It now powers design system teams like Figma, WordPress, The Guardian, and more.
+            <strong>
+              <a href="https://terrazzo.app/" target="_blank">
+                Terrazzo
+              </a>
+              : creator
+            </strong>{" "}
+            (1M downloads/day)
+            <br />
+            As part of my contributions as a{" "}
+            <a href="https://www.designtokens.org/">DTCG</a> editor, I needed
+            some fast tooling to support it for design systems infrastructure.
+            It now powers design system teams like Figma, WordPress, The
+            Guardian, and more.
           </li>
           <li>
-            <strong><a href="https://www.snowpack.dev/" target="_blank">Snowpack</a>: core maintainer</strong> (discontinued)<br />
-            Vite’s predecessor, Snowpack, was how I met Fred. In its most basic form it was attempted webpack replacement and the world’s first ESM bundler; in its most ambitious it was part of a master plan to <a href="https://www.pika.dev/about" target="_blank">speed up the entire internet</a>. Even though that didn’t work out, we still played a big part in the international shift to ESM, which is all <a href="https://www.youtube.com/watch?v=bmWQqAKLgT4" target="_blank">outlined in VITE: The Documentary</a> (every part Fred speaks about, I was there in the background alongside him!).
+            <strong>
+              <a href="https://www.snowpack.dev/" target="_blank">
+                Snowpack
+              </a>
+              : core maintainer
+            </strong>{" "}
+            (discontinued)
+            <br />
+            Vite’s predecessor, Snowpack, was how I met Fred. In its most basic
+            form it was attempted webpack replacement and the world’s first ESM
+            bundler; in its most ambitious it was part of a master plan to{" "}
+            <a href="https://www.pika.dev/about" target="_blank">
+              speed up the entire internet
+            </a>
+            . Even though that didn’t work out, we still played a big part in
+            the international shift to ESM, which is all{" "}
+            <a
+              href="https://www.youtube.com/watch?v=bmWQqAKLgT4"
+              target="_blank"
+            >
+              outlined in VITE: The Documentary
+            </a>{" "}
+            (every part Fred speaks about, I was there in the background
+            alongside him!).
           </li>
           <li>
-            <strong><a href="https://openapi-ts.dev" target="_blank">openapi-typescript</a>: creator</strong> (72M downloads/day, discontinued)<br />
-            I wrote <a href="https://openapis.org/" target="_blanks">OpenAPI</a>’s first major TypeScript converter that became the industry standard. It led to the creation of <a href="https://openapi-ts.dev/openapi-fetch/" target="_blank">openapi-fetch</a>, a way to take a multi-megabyte OpenAPI schema and get complete type safety with zero runtime, and 1kB gz bundlesize. It’s one of the most clever TS libraries I’ve ever run across, if I do say so myself.
+            <strong>
+              <a href="https://openapi-ts.dev" target="_blank">
+                openapi-typescript
+              </a>
+              : creator
+            </strong>{" "}
+            (72M downloads/day, discontinued)
+            <br />I wrote{" "}
+            <a href="https://openapis.org/" target="_blanks">
+              OpenAPI
+            </a>
+            ’s first major TypeScript converter that became the industry
+            standard. It led to the creation of{" "}
+            <a href="https://openapi-ts.dev/openapi-fetch/" target="_blank">
+              openapi-fetch
+            </a>
+            , a way to take a multi-megabyte OpenAPI schema and get complete
+            type safety with zero runtime, and 1kB gz bundlesize. It’s one of
+            the most clever TS libraries I’ve ever run across, if I do say so
+            myself.
           </li>
         </ol>
 
         <h4>Result</h4>
         <ol>
-          <li><strong>TypeScript expert</strong>. I’ve gone deeper with TypeScript than most devs ever will in their careers, getting into generated metaprogramming and optimizing runtime independently from type safety.</li>
-          <li><strong>DX expert</strong>. I know what devs like. It’s no accident that projects I touch skyrocket in usage and frequently get praised for ergonomics (since release, Astro has scored the highest marks in developer satisfaction surveys of any framework, and I always see the reasons cited are decisions I fought for).</li>
-          <li><strong>Bundling expert</strong>. I’m one of the few people who can say they’ve not only written <em>a</em> bundler, but written a notable one, and contributed to multiple (I helped get an early version of Vite ESM-compatible, and ported the best parts of Snowpack into it). As a result I was an invited TC39 expert on a web bundling proposal.</li>
-          <li><strong>OSS expert</strong>. Sure, seems not even worth saying, but I’ve worked on multiple notable projects and have deep connections in the community. In most companies I am usually <em>the</em> person who corrects misconceptions about what open source can/can’t accomplish (spoiler: it always can do more than you think).</li>
+          <li>
+            <strong>TypeScript expert</strong>. I’ve gone deeper with TypeScript
+            than most devs ever will in their careers, getting into generated
+            metaprogramming and optimizing runtime independently from type
+            safety.
+          </li>
+          <li>
+            <strong>DX expert</strong>. I know what devs like. It’s no accident
+            that projects I touch skyrocket in usage and frequently get praised
+            for ergonomics (since release, Astro has scored the highest marks in
+            developer satisfaction surveys of any framework, and I always see
+            the reasons cited are decisions I fought for).
+          </li>
+          <li>
+            <strong>Bundling expert</strong>. I’m one of the few people who can
+            say they’ve not only written <em>a</em> bundler, but written a
+            notable one, and contributed to multiple (I helped get an early
+            version of Vite ESM-compatible, and ported the best parts of
+            Snowpack into it). As a result I was an invited TC39 expert on a web
+            bundling proposal.
+          </li>
+          <li>
+            <strong>OSS expert</strong>. Sure, seems not even worth saying, but
+            I’ve worked on multiple notable projects and have deep connections
+            in the community. In most companies I am usually <em>the</em> person
+            who corrects misconceptions about what open source can/can’t
+            accomplish (spoiler: it always can do more than you think).
+          </li>
         </ol>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="item-col">
+        <h2 id="snyk">Snyk</h2>
+        <dl class="item-details">
+          <dt>Title</dt>
+          <dd>Staff Software Engineer</dd>
+          <dt>Time</dt>
+          <dd>Nov 2021–Nov 2022</dd>
+          <Buzzwords
+            terms={["aria", "ds", "storybook", "tokens", "vue", "wcag"]}
+          />
+        </dl>
+      </div>
+      <div class="item-col">
+        <h3>Story</h3>
+        <p>
+          <img
+            src="/assets/portfolio/snyk-ui-2022.webp"
+            alt="screenshot of Snyk’s updated UI in 2022"
+          />
+        </p>
+        <p>
+          Fresh off my success at the Astro company, I had just started Terrazzo
+          (then called Cobalt) and was itching for a problem in design systems.
+          It was when a good friend/designer I had worked at a previous company
+          with invited me to work on{" "}
+          <a
+            href="https://snyk.io/blog/introducing-new-snyk-ui/"
+            target="_blank"
+          >
+            Snyk’s UI redesign
+          </a>
+          , a complete rewrite of their design system. How could I say no?
+        </p>
+        <p>
+          Under the leadership of{" "}
+          <a href="https://uk.linkedin.com/in/ryanhavoctaylor" target="_blank">
+            Ryan “Havoc” Taylor
+          </a>
+          , a local legend in the UK and prolific speaker and educator in the
+          early 2010s, I joined Snyk’s first design system team. During that
+          time we upgraded from Vue 2 → Vue 3, implemented automated Visual
+          Regression Testing using Storybook + Playwright, and also helped Snyk
+          with some major backend upgrades, by creating a custom TypeScript
+          engine that typechecked code against a daily-versioned OpenAPI schema.
+          The end result was a cleaner, more accessible, more WCAG compliant,
+          and more typesafe UI for Snyk’s millions of users.
+        </p>
+        <h4>Results</h4>
+        <ol>
+          <li>
+            Snyk launched its first major UI overhaul since release, and became
+            an early adopter of DTCG.
+          </li>
+          <li>Snyk was able to make major steps toward WCAG 2.1 compliance.</li>
+          <li>
+            Snyk rolled out some major API changes that were more typesafe than
+            ever before thanks to my openapi-typescript project, and a custom
+            in-house typesafe fetch client I built.
+          </li>
+        </ol>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="item-col">
+        <h2 id="astro">Astro</h2>
+        <dl class="item-details">
+          <dt>Title</dt>
+          <dd>Founding Engineer</dd>
+          <dt>Time</dt>
+          <dd>May 2020–Nov 2021</dd>
+          <Buzzwords terms={["astro", "esm", "wasm", "webpack"]} />
+        </dl>
+      </div>
+      <div class="item-col">
+        <h3>Story</h3>
+        <p>
+          <img
+            src="/assets/portfolio/skypack-2021.jpg"
+            alt="screenshot of skypack.dev homepage"
+          />
+        </p>
+        <p>
+          It’s been surreal to see the success of Astro, and I think for the
+          most part it’s easy to find out the history and my involvement in it
+          (if not, just scroll back up to <a href="#oss">Open Source</a>
+          ). But what I find interesting, and less-often told, is the series of
+          pivots and experiments that led to Astro.
+        </p>
+        <p>
+          First was{" "}
+          <a href="https://www.snowpack.dev/" target="_blank">
+            Snowpack
+          </a>
+          : a revolutionary new bundler meant to replace webpack. You might not
+          have heard of Snowpack, but it was ahead of its time: it was the first
+          popular JS project to use Wasm to speed up devtools (and before the
+          “rewrite it in Rust” meme), and it tried to push the entire web toward
+          full ESM, getting rid of the expensive runtime webpack had to ship,
+          and improve on its code-splitting algorithms. While I’m still 5 years
+          and counting overdue for a postmortem, the TL;WR was Snowpack actually
+          succeeded in most of its research! Fortunately, combining forces with
+          Vite, we’re happy that all developers got to keep many wins of our
+          research (though I contend Snowpack could have had a superior code
+          splitting and bundle delivery mechanism to Vite, Vite’s is still
+          lightyears ahead of webpack’s, and is not too far from optimal, so
+          pursuit of this diminishing return has fallen behind other things in
+          my life).
+        </p>
+        <p>
+          But you can’t make a company out of open source (just ask Gatsby, or
+          the myriad gravestones of OSS companies), so the company started with{" "}
+          <a href="https://skypack.dev" target="_blank">
+            Skypack
+          </a>
+          , a CDN that we envisioned would speed up the entire internet. The
+          premise was simple: take the millions of sites that load, say, React,
+          and just have users only download it once. Rinse and repeat for all
+          packages. Then{" "}
+          <a
+            href="https://chromestatus.com/feature/5730772021411840"
+            target="_blank"
+          >
+            Google Chrome killed CDN caching across origins
+          </a>{" "}
+          in 2020 for security concerns. And the rest is history. But before
+          that happened, we had built some pretty impressive infrastructure that
+          rivaled UNPKG or npm (mostly Fred’s work from years of sleepless
+          nights pre-funding).
+        </p>
+        <p>
+          Anyway, all that to say, working with Fred and the others was a pretty
+          special experience, where every month it felt like we were shipping
+          history.
+        </p>
+        <h4>Result</h4>
+        <ol>
+          <li>
+            Built infrastructure as massive and reliable as npm, and do it on a
+            budget.
+          </li>
+          <li>
+            Started some movements in 2020–2021 like Wasm-powered JS build tools
+            and ESM adoption that at the time pushed boundaries, today are so
+            ubiquitous they seem cliché.
+          </li>
+          <li>
+            Fred and I ran{" "}
+            <a href="https://www.youtube.com/@esnextconf5110" target="_blank">
+              ESNext Conf 2020
+            </a>
+            , one of the first remote developer conferences during COVID (at
+            least, the first either of us had attended)
+          </li>
+        </ol>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="item-col">
+        <h2 id="past-lives">Past Lives</h2>
+        <dl class="item-details">
+          <dt>Time</dt>
+          <dd>2010–2019</dd>
+          <dt>Titles</dt>
+          <dd>
+            Webmaster • Junior Developer • PHP Artist • Web Designer •
+            Pixel Artist • Flash Animator
+          </dd>
+        </dl>
+      </div>
+      <div class="item-col">
+        <h3>Quick List</h3>
+        <p>
+          I have done many things related to the advancement of the Internet,
+          but for the interest of time I’ll keep the list short:
+        </p>
+        <ul>
+          <li>
+            Worked with some ex-Heroku folks that tried to help other hosts
+            build their own versions of the multi-billion $ Heroku Marketplace (
+            <a href="http://manifold.co/" target="_blank">
+              acq. Snyk 2021
+            </a>
+            ).{" "}
+            <i>
+              (I actually think this would have worked if our Series B hadn’t
+              been pulled at the 11th hour when COVID struck)
+            </i>
+          </li>
+          <li>
+            Worked with some Ruby on Rails devs that wrote the official training
+            guide, <i>Rails For Zombies</i> (
+            <a
+              href="https://www.pluralsight.com/newsroom/press-releases/pluralsight-acquires-learn-to-code-platform-code-school-for--36-"
+              target="_blank"
+            >
+              acq. Pluralsight 2015
+            </a>
+            ). Well, technically I worked on{" "}
+            <a href="https://envylabs.com/" target="_blank">
+              the Rails consultancy side
+            </a>
+            .
+          </li>
+          <li>
+            Ran <em>the</em>{" "}
+            <a href="https://www.meetup.com/front-end-orlando/">
+              frontend + design meetup in Orlando
+            </a>{" "}
+            from about 2015–2017, and passed the torch to{" "}
+            <a href="https://x.com/DavidKPiano?lang=en">David K Piano</a>, who
+            in turn passed the torch to{" "}
+            <a href="https://www.orlandodevs.com/">Orlando Devs</a>, one of the
+            largest dev communities in the country.
+          </li>
+        </ul>
       </div>
     </article>
   </body>

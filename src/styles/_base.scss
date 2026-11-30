@@ -21,6 +21,7 @@ body {
 *::before,
 *::after {
   box-sizing: border-box;
+  scroll-margin-top: 1.5rem;
 }
 
 * {
