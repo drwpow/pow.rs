@@ -83,25 +83,16 @@ h3,
 h4,
 h5,
 h6 {
-  position: relative;
-  font-weight: 400;
   font-family: var(--heading);
+  font-weight: 400;
   letter-spacing: -0.01em;
   line-height: 1.2;
+  margin: 2rem 0;
+  position: relative;
 
   &:hover .zola-anchor {
     opacity: 1;
   }
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-weight: 400;
-  margin: 2rem 0;
 
   &:first-child {
     margin-top: 0;
@@ -130,6 +121,26 @@ h2 {
 
 h3 {
   font-size: var(--u4);
+}
+
+h4,
+h5,
+h6 {
+  font-family: var(--base);
+  font-weight: 700;
+  letter-spacing: -0.0125em;
+}
+
+h4 {
+  font-size: var(--u2);
+}
+
+h5 {
+  font-size: var(--u1);
+}
+
+h6 {
+  font-size: 1em;
 }
 
 a {
@@ -181,6 +192,10 @@ blockquote {
 p {
   margin: 1.25em 0;
   line-height: 1.75;
+}
+
+p > img {
+  margin-inline: auto;
 }
 
 time {
