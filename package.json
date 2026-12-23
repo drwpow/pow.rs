@@ -19,17 +19,17 @@
   },
   "dependencies": {
     "oxfmt": "^0.80.0",
-    "oxlint": "^1.96.0",
+    "oxlint": "^1.99.0",
     "three": "^0.184.0"
   },
   "devDependencies": {
-    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/mdx": "^8.2.1",
     "@astrojs/rss": "^4.0.20",
-    "@astrojs/sitemap": "^3.7.7",
-    "astro": "^7.4.14",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.3",
     "colorjs.io": "^0.7.1",
     "cspell": "^10.7.0",
-    "sass": "^1.108.2"
+    "sass": "^1.109.0"
   },
-  "packageManager": "pnpm@12.26.0"
+  "packageManager": "pnpm@12.30.1"
 }
