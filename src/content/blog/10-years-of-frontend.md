@@ -2,7 +2,7 @@
 title: 10 Years of Frontend
 description: Plus another 6 of whatever you called it before that.
 pubDate: 2023-12-31
-categories: ['dev']
+categories: ["dev"]
 ---
 
 <img width="800" height="600" src="/assets/posts/10-years-of-frontend/year-2000.jpg" alt="Conan O’Brien and Andy Richter’s “In the Year 2000” sketch." />
@@ -110,7 +110,7 @@ Angular never achieved the adoption of React<sup>8</sup>, but it did have just a
 There are lots of nuances and details of _how_ TypeScript made all the right choices I’ll skip over (raising the bar on what’s possible with inference, and generics, and the whole brilliance of statically typing a non-compiled language<sup>9</sup>). But the reality is that **TypeScript is here to stay**, and once you buy into TypeScript you’ll never go back<sup>10</sup> <sup>11</sup>.
 
 <b>Summary:</b> TypeScript isn’t what anyone asked for, but ended up being what we needed all along.<br />
-<b>Prediction:</b> next decade’s forecast calls for TypeScript, TypeScript, and *even more* TypeScript.
+<b>Prediction:</b> next decade’s forecast calls for TypeScript, TypeScript, and _even more_ TypeScript.
 
 ---
 
@@ -183,7 +183,7 @@ Still, in the sake of making this a worthwhile thought experiment, I’ll restat
 
 What do _you_ think the next 10 years will bring?
 
-<style lang="scss">
+<style>
   .two-up {
     display: grid;
     grid-template-columns: 1fr 1fr;

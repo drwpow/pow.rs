@@ -28,7 +28,7 @@ const next = sorted[nextI];
 <html lang="en-us">
   <head>
     <Head title={`${list.title} tierlist`} />
-    <style lang="scss">
+    <style>
       .tierlist-nav {
         display: grid;
         grid-gap: 1.25rem;
@@ -39,37 +39,37 @@ const next = sorted[nextI];
         @media (min-width: 600px) {
           padding: 0 2.5rem;
         }
+      }
 
-        &-arrow {
-          color: var(--fg);
-          left: 100%;
-          margin-left: 1rem;
-          position: absolute;
-          top: 50%;
-          transform: translateY(-50%);
-        }
+      .tierlist-nav-arrow {
+        color: var(--fg);
+        left: 100%;
+        margin-left: 1rem;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+      }
 
-        &-label {
-          color: var(--fg);
-          display: block;
-          font-size: 16px;
-          letter-spacing: 0.125em;
-          text-transform: uppercase;
-        }
+      .tierlist-nav-label {
+        color: var(--fg);
+        display: block;
+        font-size: 16px;
+        letter-spacing: 0.125em;
+        text-transform: uppercase;
+      }
 
-        &-link {
-          align-items: flex-start;
-          display: flex;
-          flex-direction: column;
-          text-decoration: none;
-        }
+      .tierlist-nav-link {
+        align-items: flex-start;
+        display: flex;
+        flex-direction: column;
+        text-decoration: none;
+      }
 
-        &-title {
-          font-size: 32px;
-          font-weight: 700;
-          letter-spacing: -0.0625em;
-          position: relative;
-        }
+      .tierlist-nav-title {
+        font-size: 32px;
+        font-weight: 700;
+        letter-spacing: -0.0625em;
+        position: relative;
       }
     </style>
   </head>
@@ -88,7 +88,10 @@ const next = sorted[nextI];
       &nbsp;
       <a class="tierlist-nav-link" rel="next" href={`/tierlist/${next.id}`}>
         <span class="tierlist-nav-label">Next</span>
-        <span class="tierlist-nav-title">{next.title}<span class="tierlist-nav-arrow">→</span></span>
+        <span class="tierlist-nav-title">
+          {next.title}
+          <span class="tierlist-nav-arrow">→</span>
+        </span>
       </a>
     </nav>
   </body>

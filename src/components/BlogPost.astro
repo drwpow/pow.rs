@@ -5,8 +5,23 @@ import Tag from "./Tag.astro";
 const { post } = Astro.props;
 ---
 
-<style lang="scss">
-  @use '../styles/element' as *;
+<style>
+  .element {
+    position: relative;
+
+    &::before {
+      color: var(--gray-40);
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0;
+      pointer-events: none;
+      position: absolute;
+      text-transform: none;
+      transform: translateX(-100%);
+    }
+  }
 
   .preview {
     color: var(--fg);
@@ -25,7 +40,7 @@ const { post } = Astro.props;
     &::after {
       border-radius: 0.5rem;
       bottom: -1rem;
-      content: '';
+      content: "";
       display: block;
       left: -1rem;
       opacity: 0;
@@ -56,11 +71,9 @@ const { post } = Astro.props;
   }
 
   .date {
-    @include element;
-
     color: var(--gray-50);
     display: block;
-    font-family: 'Arial', sans-serif;
+    font-family: "Arial", sans-serif;
     font-size: var(--d2);
     letter-spacing: 0.125em;
     grid-area: date;
@@ -73,8 +86,6 @@ const { post } = Astro.props;
   }
 
   .summary {
-    @include element;
-
     display: block;
     font-size: var(--u0);
     letter-spacing: 0.0375em;
@@ -95,15 +106,13 @@ const { post } = Astro.props;
   }
 
   .tags {
-    @include element;
-
     align-items: center;
     display: flex;
     flex-wrap: wrap;
 
     :global(> *::before) {
       color: var(--gray-50);
-      content: ' / ';
+      content: " / ";
       display: inline-block;
       margin-left: 0.5em;
       margin-right: 0.5em;
@@ -116,8 +125,6 @@ const { post } = Astro.props;
   }
 
   .title {
-    @include element;
-
     display: block;
     font-family: var(--heading);
     font-size: 2em;
@@ -127,11 +134,28 @@ const { post } = Astro.props;
   }
 </style>
 
-<a class="preview" href={`/blog/${post.id}`} itemscope itemtype="http://schema.org/BlogPosting">
-  <time class="date" datetime={post.data.pubDate} itemprop="datePublished">{format(post.data.pubDate)}</time>
-  <span class="title" itemprop="headline">{post.data.title}</span>
-  <span class="summary" itemprop="description">{post.data.description}</span>
-  <span class="tags">
-    {(post.data.categories || []).map((tag) => <Tag tag={tag} />)}
+<a
+  class="preview"
+  href={`/blog/${post.id}`}
+  itemscope
+  itemtype="http://schema.org/BlogPosting"
+>
+  <time
+    class="element date"
+    datetime={post.data.pubDate}
+    itemprop="datePublished"
+  >
+    {format(post.data.pubDate)}
+  </time>
+  <span class="element title" itemprop="headline">
+    {post.data.title}
+  </span>
+  <span class="element summary" itemprop="description">
+    {post.data.description}
+  </span>
+  <span class="element tags">
+    {(post.data.categories || []).map((tag) => (
+      <Tag tag={tag} />
+    ))}
   </span>
 </a>

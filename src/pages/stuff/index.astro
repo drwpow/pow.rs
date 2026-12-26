@@ -31,7 +31,7 @@ const [astro, terrazzo, lqip, bundlesize] = await Promise.all([
 
 <head>
   <Head title="stuff" />
-  <style lang="scss">
+  <style>
     .section {
       margin: 3em 0;
 
@@ -152,8 +152,12 @@ const [astro, terrazzo, lqip, bundlesize] = await Promise.all([
       }
 
       &::after {
-        background-image: linear-gradient(135deg, transparent, rgba(0, 0, 0, 0.75));
-        content: '';
+        background-image: linear-gradient(
+          135deg,
+          transparent,
+          rgba(0, 0, 0, 0.75)
+        );
+        content: "";
         height: 100%;
         left: 0;
         pointer-events: none;
@@ -207,7 +211,10 @@ const [astro, terrazzo, lqip, bundlesize] = await Promise.all([
   <main>
     <div class="page">
       <h1 class="page-title">Stuff</h1>
-      <p class="page-description">Things I’ve made. Things I like. A random mishmash of the internet, as God intended.</p>
+      <p class="page-description">
+        Things I’ve made. Things I like. A random mishmash of the internet, as
+        God intended.
+      </p>
     </div>
 
     <section class="section">
@@ -220,12 +227,32 @@ const [astro, terrazzo, lqip, bundlesize] = await Promise.all([
             <dt>★</dt>
             <dd>{astro.starCount}</dd>
           </dl>
-          <a class="stuff-thumb" href="https://github.com/withastro/astro" target="_blank" rel="noreferrer">
-            <img width="400" height="300" src={astro.unfurlImg} alt="Astro on GitHub" />
+          <a
+            class="stuff-thumb"
+            href="https://github.com/withastro/astro"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <img
+              width="400"
+              height="300"
+              src={astro.unfurlImg}
+              alt="Astro on GitHub"
+            />
           </a>
           <span>A thing I co-created for the web. Use it if you want.</span>
           <div class="stuff-links">
-            <a href="https://docs.astro.build" target="_blank" rel="noreferrer">Docs</a> / <a href="https://github.com/withastro/astro" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://docs.astro.build" target="_blank" rel="noreferrer">
+              Docs
+            </a>{" "}
+            /{" "}
+            <a
+              href="https://github.com/withastro/astro"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub
+            </a>
           </div>
         </li>
         <li class="stuff-item">
@@ -235,11 +262,23 @@ const [astro, terrazzo, lqip, bundlesize] = await Promise.all([
             <dd>{terrazzo.starCount}</dd>
           </dl>
           <a class="stuff-thumb" href="https://github.com/terrazzoapp/terrazzo">
-            <img width="400" height="300" src={terrazzo.unfurlImg} alt="Terrazzo on GitHub" />
+            <img
+              width="400"
+              height="300"
+              src={terrazzo.unfurlImg}
+              alt="Terrazzo on GitHub"
+            />
           </a>
           <span>Use design tokens in code</span>
           <div class="stuff-links">
-            <a href="https://cobalt-ui.pages.dev">Website</a> / <a href="https://github.com/drwpow/cobalt-ui" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://cobalt-ui.pages.dev">Website</a> /{" "}
+            <a
+              href="https://github.com/drwpow/cobalt-ui"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub
+            </a>
           </div>
         </li>
         <li class="stuff-item">
@@ -248,12 +287,29 @@ const [astro, terrazzo, lqip, bundlesize] = await Promise.all([
             <dt>★</dt>
             <dd>{lqip.starCount}</dd>
           </dl>
-          <a class="stuff-thumb" href="https://github.com/drwpow/vite-plugin-lqip">
-            <img width="400" height="300" src={lqip.unfurlImg} alt="vite-plugin-lqip on GitHub" />
+          <a
+            class="stuff-thumb"
+            href="https://github.com/drwpow/vite-plugin-lqip"
+          >
+            <img
+              width="400"
+              height="300"
+              src={lqip.unfurlImg}
+              alt="vite-plugin-lqip on GitHub"
+            />
           </a>
-          <span>The easiest way to use low-quality image placeholders (LQIP) in Vite</span>
+          <span>
+            The easiest way to use low-quality image placeholders (LQIP) in Vite
+          </span>
           <div class="stuff-links">
-            <a href="https://vite-plugin-lqip.pages.dev/">Demo</a> / <a href="https://github.com/drwpow/vite-plugin-lqip" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://vite-plugin-lqip.pages.dev/">Demo</a> /{" "}
+            <a
+              href="https://github.com/drwpow/vite-plugin-lqip"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub
+            </a>
           </div>
         </li>
         <li class="stuff-item">
@@ -262,12 +318,26 @@ const [astro, terrazzo, lqip, bundlesize] = await Promise.all([
             <dt>★</dt>
             <dd>{bundlesize.starCount}</dd>
           </dl>
-          <a class="stuff-thumb" href="https://github.com/drwpow/vite-plugin-bundlesize">
-            <img width="400" height="300" src={bundlesize.unfurlImg} alt="vite-plugin-bundlesize on GitHub" />
+          <a
+            class="stuff-thumb"
+            href="https://github.com/drwpow/vite-plugin-bundlesize"
+          >
+            <img
+              width="400"
+              height="300"
+              src={bundlesize.unfurlImg}
+              alt="vite-plugin-bundlesize on GitHub"
+            />
           </a>
           <span>Profile your JS bundle and keep it itty bitty</span>
           <div class="stuff-links">
-            <a href="https://github.com/drwpow/vite-plugin-bundlesize" target="_blank" rel="noreferrer">GitHub</a>
+            <a
+              href="https://github.com/drwpow/vite-plugin-bundlesize"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub
+            </a>
           </div>
         </li>
       </ul>
@@ -280,32 +350,88 @@ const [astro, terrazzo, lqip, bundlesize] = await Promise.all([
       <ul class="stuff-list">
         <li class="stuff-item">
           <h3>Better Color Playground</h3>
-          <a class="stuff-thumb stuff-thumb--4-3" href="https://better-color-tools.pages.dev" target="_blank" rel="noreferrer">
-            <img width="1288" height="862" src="/assets/stuff/better-color-tools.png" alt="Better color tools" />
+          <a
+            class="stuff-thumb stuff-thumb--4-3"
+            href="https://better-color-tools.pages.dev"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <img
+              width="1288"
+              height="862"
+              src="/assets/stuff/better-color-tools.png"
+              alt="Better color tools"
+            />
           </a>
-          <span>Analyze colors, build palettes, and mix colors using cool color spaces like OKLAB</span>
+          <span>
+            Analyze colors, build palettes, and mix colors using cool color
+            spaces like OKLAB
+          </span>
           <div class="stuff-links">
-            <a href="https://better-color-tools.pages.dev">Website</a> / <a href="https://github.com/drwpow/better-color-tools" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://better-color-tools.pages.dev">Website</a> /{" "}
+            <a
+              href="https://github.com/drwpow/better-color-tools"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub
+            </a>
           </div>
         </li>
         <li class="stuff-item">
           <h3>HCT playground</h3>
-          <a class="stuff-thumb stuff-thumb--4-3" href="https://hct-test.pages.dev" target="_blank" rel="noreferrer">
-            <img width="1288" height="862" src="/assets/stuff/hct-test.png" alt="HCT Playground" />
+          <a
+            class="stuff-thumb stuff-thumb--4-3"
+            href="https://hct-test.pages.dev"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <img
+              width="1288"
+              height="862"
+              src="/assets/stuff/hct-test.png"
+              alt="HCT Playground"
+            />
           </a>
           <span>Little tool to test Google’s new HCT color space</span>
           <div class="stuff-links">
-            <a href="https://hct-test.pages.dev">Website</a> / <a href="https://github.com/drwpow/hct-test" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://hct-test.pages.dev">Website</a> /{" "}
+            <a
+              href="https://github.com/drwpow/hct-test"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub
+            </a>
           </div>
         </li>
         <li class="stuff-item">
           <h3>Baby name explorer</h3>
-          <a class="stuff-thumb stuff-thumb--4-3" href="https://baby-name-explorer.pages.dev" target="_blank" rel="noreferrer">
-            <img width="1392" height="908" src="/assets/stuff/baby-name-explorer.png" alt="Baby name explorer" />
+          <a
+            class="stuff-thumb stuff-thumb--4-3"
+            href="https://baby-name-explorer.pages.dev"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <img
+              width="1392"
+              height="908"
+              src="/assets/stuff/baby-name-explorer.png"
+              alt="Baby name explorer"
+            />
           </a>
-          <span>Using public census data to not name my child something stupid</span>
+          <span>
+            Using public census data to not name my child something stupid
+          </span>
           <div class="stuff-links">
-            <a href="https://baby-name-explorer.pages.dev">Website</a> / <a href="https://github.com/drwpow/baby-names-explorer" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://baby-name-explorer.pages.dev">Website</a> /{" "}
+            <a
+              href="https://github.com/drwpow/baby-names-explorer"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub
+            </a>
           </div>
         </li>
       </ul>
@@ -316,115 +442,260 @@ const [astro, terrazzo, lqip, bundlesize] = await Promise.all([
       <p>My favorite things fight to the death for the top slot</p>
 
       <ul class="tierlist-list">
-        {
-          tierlist.map((list) => (
-            <li class="stuff-item">
-              <a class="tierlist-link" href={`/tierlist/${list.id}`}>
-                <span class="tierlist-title">{list.title}</span>
-                <time class="tierlist-date">Updated {list.updated}</time>
-                <span class="tierlist-grid">
-                  {randomFour(list).map((entry) => (
-                    <img width="600" height="600" src={`/assets/tierlists/${entry.id}.jpg`} alt={entry.title} />
-                  ))}
-                </span>
-              </a>
-            </li>
-          ))
-        }
+        {tierlist.map((list) => (
+          <li class="stuff-item">
+            <a class="tierlist-link" href={`/tierlist/${list.id}`}>
+              <span class="tierlist-title">{list.title}</span>
+              <time class="tierlist-date">Updated {list.updated}</time>
+              <span class="tierlist-grid">
+                {randomFour(list).map((entry) => (
+                  <img
+                    width="600"
+                    height="600"
+                    src={`/assets/tierlists/${entry.id}.jpg`}
+                    alt={entry.title}
+                  />
+                ))}
+              </span>
+            </a>
+          </li>
+        ))}
       </ul>
     </section>
 
     <section class="section">
       <h2>Coolweb</h2>
-      <p>Good websites that keep the web fun and creative (no association to me in any way)</p>
+      <p>
+        Good websites that keep the web fun and creative (no association to me
+        in any way)
+      </p>
       <ul class="tierlist-ul">
         <li>
-          <a href="http://www.windows93.net" target="_blank" rel="noreferrer">WINDOWS93</a>
+          <a href="http://www.windows93.net" target="_blank" rel="noreferrer">
+            WINDOWS93
+          </a>
         </li>
         <li>
-          <a href="https://webamp.org" target="_blank" rel="noreferrer">Webamp</a> / Winamp in the browser
+          <a href="https://webamp.org" target="_blank" rel="noreferrer">
+            Webamp
+          </a>{" "}
+          / Winamp in the browser
         </li>
         <li>
-          <a href="https://pavellaptev.github.io/web-dark-ages/" target="_blank" rel="noreferrer">Dark Ages of the Web</a> / A collection of websites from the 90s and early 2000s
+          <a
+            href="https://pavellaptev.github.io/web-dark-ages/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Dark Ages of the Web
+          </a>{" "}
+          / A collection of websites from the 90s and early 2000s
         </li>
         <li>
-          <a href="https://getcoleman.com" target="_blank" rel="noreferrer">Joe Coleman</a> / Copywriter
+          <a href="https://getcoleman.com" target="_blank" rel="noreferrer">
+            Joe Coleman
+          </a>{" "}
+          / Copywriter
         </li>
         <li>
-          <a href="https://www.my80stv.com" target="_blank" rel="noreferrer">My 80s TV</a> / Dive back into TV nostalgia
+          <a href="https://www.my80stv.com" target="_blank" rel="noreferrer">
+            My 80s TV
+          </a>{" "}
+          / Dive back into TV nostalgia
         </li>
         <li>
-          <a href="https://www.kenrockwell.com/tech/notcamera.htm" target="_blank" rel="noreferrer">Your Camera Doesn’t Matter</a> / The best camera is the one you have with you
+          <a
+            href="https://www.kenrockwell.com/tech/notcamera.htm"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Your Camera Doesn’t Matter
+          </a>{" "}
+          / The best camera is the one you have with you
         </li>
         <li>
-          <a href="https://www.webdesignerdepot.com/2020/07/in-memory-of-flash-1996-2020/" target="_blank" rel="noreferrer">In Memory of Flash 1996–2020</a> / An homage to the wonderful, weird, creative websites of a bygone era
+          <a
+            href="https://www.webdesignerdepot.com/2020/07/in-memory-of-flash-1996-2020/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            In Memory of Flash 1996–2020
+          </a>{" "}
+          / An homage to the wonderful, weird, creative websites of a bygone era
         </li>
         <li>
-          <a href="https://neal.fun" target="_blank" rel="noreferrer">Neal.fun</a> / A collection of minisites by Neal Agarwal
+          <a href="https://neal.fun" target="_blank" rel="noreferrer">
+            Neal.fun
+          </a>{" "}
+          / A collection of minisites by Neal Agarwal
         </li>
         <li>
-          <a href="https://bezier.method.ac" target="_blank" rel="noreferrer">Bezier Game</a> / A game to help you master the pen tool
+          <a href="https://bezier.method.ac" target="_blank" rel="noreferrer">
+            Bezier Game
+          </a>{" "}
+          / A game to help you master the pen tool
         </li>
         <li>
-          <a href="https://midi.city/" target="_blank" rel="noreferrer">MIDI City</a> / online MIDI instrument
+          <a href="https://midi.city/" target="_blank" rel="noreferrer">
+            MIDI City
+          </a>{" "}
+          / online MIDI instrument
         </li>
         <li>
-          <a href="https://ocremix.org/" target="_blank" rel="noreferrer">OverClocked ReMix</a> / Video game music community
+          <a href="https://ocremix.org/" target="_blank" rel="noreferrer">
+            OverClocked ReMix
+          </a>{" "}
+          / Video game music community
         </li>
         <li>
-          <a href="https://userinyerface.com" target="_blank" rel="noreferrer">User Inyerface</a> / A challenging exploration of user interactions and design patterns.
+          <a href="https://userinyerface.com" target="_blank" rel="noreferrer">
+            User Inyerface
+          </a>{" "}
+          / A challenging exploration of user interactions and design patterns.
         </li>
         <li>
-          <a href="http://histography.io" target="_blank" rel="noreferrer">Histography</a> / Timeline of history
+          <a href="http://histography.io" target="_blank" rel="noreferrer">
+            Histography
+          </a>{" "}
+          / Timeline of history
         </li>
         <li>
-          <a href="https://www.jezzamon.com/fourier/" target="_blank" rel="noreferrer">An Interactive Introduction to Fourier Transforms</a>
+          <a
+            href="https://www.jezzamon.com/fourier/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            An Interactive Introduction to Fourier Transforms
+          </a>
         </li>
         <li>
-          <a href="https://interfaceingame.com/" target="_blank" rel="noreferrer">Interface in Game</a> / A collection of UIs from video games
+          <a
+            href="https://interfaceingame.com/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Interface in Game
+          </a>{" "}
+          / A collection of UIs from video games
         </li>
         <li>
-          <a href="https://www.hudsandguis.com" target="_blank" rel="noreferrer">HUDs and GUIs</a> / an inspiration resource site featuring Future User Interfaces, Graphic User Interfaces, Heads Up Displays and UX/UI Design from areas such
-          as film and games
+          <a
+            href="https://www.hudsandguis.com"
+            target="_blank"
+            rel="noreferrer"
+          >
+            HUDs and GUIs
+          </a>{" "}
+          / an inspiration resource site featuring Future User Interfaces,
+          Graphic User Interfaces, Heads Up Displays and UX/UI Design from areas
+          such as film and games
         </li>
         <li>
-          <a href="https://www.guitar-chord-finder.com" target="_blank" rel="noreferrer">Guitar Chord Finder</a> / Find Guitar Chords
+          <a
+            href="https://www.guitar-chord-finder.com"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Guitar Chord Finder
+          </a>{" "}
+          / Find Guitar Chords
         </li>
         <li>
-          <a href="https://nestflix.fun" target="_blank" rel="noreferrer">Nestflix</a> / A platform for fictional films and shows within other films and shows.
+          <a href="https://nestflix.fun" target="_blank" rel="noreferrer">
+            Nestflix
+          </a>{" "}
+          / A platform for fictional films and shows within other films and
+          shows.
         </li>
         <li>
-          <a href="https://www.animatedknots.com/" target="_blank" rel="noreferrer">Animated Knots</a> / Learn how to tie knots
+          <a
+            href="https://www.animatedknots.com/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Animated Knots
+          </a>{" "}
+          / Learn how to tie knots
         </li>
         <li>
-          <a href="https://www.tylervigen.com/spurious-correlations" target="_blank" rel="noreferrer">Spurious Correlations</a> / Correlation does not imply causation
+          <a
+            href="https://www.tylervigen.com/spurious-correlations"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Spurious Correlations
+          </a>{" "}
+          / Correlation does not imply causation
         </li>
         <li>
-          <a href="https://flickmetrix.com" target="_blank" rel="noreferrer">Flickmetrix</a> / the best movies to watch on Netflix
+          <a href="https://flickmetrix.com" target="_blank" rel="noreferrer">
+            Flickmetrix
+          </a>{" "}
+          / the best movies to watch on Netflix
         </li>
         <li>
-          <a href="https://www.translationparty.com/good-egg-3858158" target="_blank" rel="noreferrer">Translation Party</a> / Translate a phrase back and forth between English and Japanese until it reaches equilibrium
+          <a
+            href="https://www.translationparty.com/good-egg-3858158"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Translation Party
+          </a>{" "}
+          / Translate a phrase back and forth between English and Japanese until
+          it reaches equilibrium
         </li>
         <li>
-          <a href="https://origamisimulator.org/" target="_blank" rel="noreferrer">Origami Simulator</a> / Learn how to fold origami
+          <a
+            href="https://origamisimulator.org/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Origami Simulator
+          </a>{" "}
+          / Learn how to fold origami
         </li>
         <li>
-          <a href="https://www.linyangchen.com/Typography-Fell-Types-font" target="_blank" rel="noreferrer">A 17th-century font in a 21st-century thesis</a>
+          <a
+            href="https://www.linyangchen.com/Typography-Fell-Types-font"
+            target="_blank"
+            rel="noreferrer"
+          >
+            A 17th-century font in a 21st-century thesis
+          </a>
         </li>
         <li>
-          <a href="http://www.imissmybar.com" target="_blank" rel="noreferrer">I Miss My Bar</a> / Recreate Your Favorite Bar’s Atmosphere
+          <a href="http://www.imissmybar.com" target="_blank" rel="noreferrer">
+            I Miss My Bar
+          </a>{" "}
+          / Recreate Your Favorite Bar’s Atmosphere
         </li>
         <li>
-          <a href="https://research.exoticsilicon.com" target="_blank" rel="noreferrer">Exotic Silicon</a> / The most beautiful website ever made?
+          <a
+            href="https://research.exoticsilicon.com"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Exotic Silicon
+          </a>{" "}
+          / The most beautiful website ever made?
         </li>
         <li>
-          <a href="https://js13kgames.com" target="_blank" rel="noreferrer">JS13kGames</a> / JavaScript Game Development Competition in just 13 kB
+          <a href="https://js13kgames.com" target="_blank" rel="noreferrer">
+            JS13kGames
+          </a>{" "}
+          / JavaScript Game Development Competition in just 13 kB
         </li>
         <li>
-          <a href="https://layoffs.fyi" target="_blank" rel="noreferrer">Layoffs.fyi</a> / Tech layoff tracker and startup layoff lists
+          <a href="https://layoffs.fyi" target="_blank" rel="noreferrer">
+            Layoffs.fyi
+          </a>{" "}
+          / Tech layoff tracker and startup layoff lists
         </li>
         <li>
-          <a href="https://levels.fyi" target="_blank" rel="noreferrer">Levels.fyi</a> / Compare career levels and salaries across companies
+          <a href="https://levels.fyi" target="_blank" rel="noreferrer">
+            Levels.fyi
+          </a>{" "}
+          / Compare career levels and salaries across companies
         </li>
       </ul>
     </section>

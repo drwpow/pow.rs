@@ -278,7 +278,11 @@ li {
 }
 
 figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   margin: 2rem -1.5rem;
+  gap: 1.5rem;
   padding: 1.5rem;
   background: var(--bg-accent);
 }
@@ -292,13 +296,14 @@ figure {
 
 figcaption {
   margin: 0;
-  padding-top: 1.25rem;
   font-size: var(--d1);
   font-style: italic;
   line-height: 1.75;
+  text-align: left;
+  width: 100%;
 
-  p:last-child {
-    margin-bottom: 0;
+  p {
+    margin-block: 0;
   }
 }
 

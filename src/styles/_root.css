@@ -43,7 +43,7 @@
   --ld1: 1.75;
 
   /* families */
-  --mono: 'Courier New', 'Consolas', 'Liberation Mono', 'Menlo', monospace;
-  --heading: 'Amador', Times, serif;
-  --body: 'Times New Roman', Times, serif;
+  --mono: "Courier New", "Consolas", "Liberation Mono", "Menlo", monospace;
+  --heading: "Amador", Times, serif;
+  --body: "Times New Roman", Times, serif;
 }

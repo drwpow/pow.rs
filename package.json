@@ -28,8 +28,7 @@
     "@astrojs/sitemap": "^3.7.8",
     "astro": "^7.5.3",
     "colorjs.io": "^0.7.1",
-    "cspell": "^10.7.0",
-    "sass": "^1.109.0"
+    "cspell": "^10.7.0"
   },
   "packageManager": "pnpm@12.30.1"
 }

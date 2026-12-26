@@ -13,11 +13,14 @@ const colorOfTheDay = SKULL_COLORS[2]; // blog posts are always blue
 
 <html lang="en-us">
   <head>
-    <Head title={post.data.title} description={post.data.description} img={post.data.img} color={colorOfTheDay} />
+    <Head
+      title={post.data.title}
+      description={post.data.description}
+      img={post.data.img}
+      color={colorOfTheDay}
+    />
 
-    <style lang="scss">
-      @use '../styles/element' as *;
-
+    <style>
       .post-animation {
         display: flex;
         flex-direction: column;
@@ -40,25 +43,6 @@ const colorOfTheDay = SKULL_COLORS[2]; // blog posts are always blue
 
         @media (min-width: 1600px) {
           font-size: var(--u2);
-        }
-
-        :global(h2) {
-          @include element;
-        }
-
-        :global(h3) {
-          @include element;
-        }
-
-        :global(h4) {
-          @include element;
-        }
-
-        :global(h5) {
-          @include element;
-        }
-        :global(h6) {
-          @include element;
         }
 
         :global(code) {
@@ -96,11 +80,9 @@ const colorOfTheDay = SKULL_COLORS[2]; // blog posts are always blue
       }
 
       .post-date {
-        @include element;
-
         color: var(--gray-50);
         display: block;
-        font-family: 'Arial', sans-serif;
+        font-family: "Arial", sans-serif;
         font-size: var(--d2);
         text-transform: none;
       }
@@ -123,8 +105,6 @@ const colorOfTheDay = SKULL_COLORS[2]; // blog posts are always blue
       }
 
       .post-tags {
-        @include element;
-
         align-items: center;
         display: flex;
         flex-wrap: wrap;
@@ -132,7 +112,7 @@ const colorOfTheDay = SKULL_COLORS[2]; // blog posts are always blue
 
         :global(> *::before) {
           color: var(--gray-30);
-          content: ' / ';
+          content: " / ";
           display: inline-block;
           margin-left: 0.5em;
           margin-right: 0.5em;
@@ -149,8 +129,6 @@ const colorOfTheDay = SKULL_COLORS[2]; // blog posts are always blue
       }
 
       .post-title {
-        @include element;
-
         font-size: var(--u8);
         margin: 0;
         line-height: 1;
@@ -178,19 +156,27 @@ const colorOfTheDay = SKULL_COLORS[2]; // blog posts are always blue
     <Nav />
 
     <div class="wrapper">
-      <article class="post-body" itemscope itemtype="http://schema.org/BlogPosting">
+      <article
+        class="post-body"
+        itemscope
+        itemtype="http://schema.org/BlogPosting"
+      >
         <header class="post-header">
-          <div class="post-animation"><Art id={post.id} /></div>
-          {
-            post.data.pubDate && (
-              <time class="post-date" datetime={post.data.pubDate}>
-                {format(post.data.pubDate)}
-              </time>
-            )
-          }
-          <h1 class="post-title" itemprop="headline">{post.data.title}</h1>
+          <div class="post-animation">
+            <Art id={post.id} />
+          </div>
+          {post.data.pubDate && (
+            <time class="post-date" datetime={post.data.pubDate}>
+              {format(post.data.pubDate)}
+            </time>
+          )}
+          <h1 class="post-title" itemprop="headline">
+            {post.data.title}
+          </h1>
           <div class="post-tags">
-            {post.data.categories.map((tag) => <Tag tag={tag} />)}
+            {(post.data.categories ?? []).map((tag) => (
+              <Tag tag={tag} />
+            ))}
           </div>
         </header>
 

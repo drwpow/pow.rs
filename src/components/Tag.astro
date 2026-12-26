@@ -1,26 +1,27 @@
 ---
 const { tag } = Astro.props;
 ---
-<style lang="scss">
-.tag {
-  align-items: center;
-  display: inline-flex;
-  font-family: Arial;
-  font-size: var(--d1);
-  text-decoration: none;
 
-  &__dev {
+<style>
+  .tag {
+    align-items: center;
+    display: inline-flex;
+    font-family: Arial;
+    font-size: var(--d1);
+    text-decoration: none;
+  }
+
+  .tag__dev {
     color: var(--green);
   }
 
-  &__design {
+  .tag__design {
     color: var(--fuchsia);
   }
 
-  &__strategy {
+  .tag__strategy {
     color: var(--yellow);
   }
-}
 </style>
 
 <span class={`tag tag__${tag}`}>{tag}</span>
