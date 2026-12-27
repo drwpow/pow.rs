@@ -8,11 +8,13 @@ export async function GET(context) {
     description:
       "Design engineer at Figma, former co-creator of Astro, professional dumbass",
     site: context.site,
-    items: blog.map((post) => ({
-      title: post.data.title,
-      pubDate: post.data.date,
-      description: post.data.description,
-      link: `/blog/${post.id}`,
-    })),
+    items: blog
+      .filter((post) => post.data.pubDate)
+      .map((post) => ({
+        title: post.data.title,
+        pubDate: post.data.pubDate,
+        description: post.data.description,
+        link: `/blog/${post.id}`,
+      })),
   });
 }
