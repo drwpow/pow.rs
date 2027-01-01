@@ -135,6 +135,10 @@ const colorOfTheDay = SKULL_COLORS[2]; // blog posts are always blue
         letter-spacing: -0.01em;
       }
 
+      .post-updated {
+        color: var(--gray-50);
+      }
+
       :global(.post-yt) {
         position: relative;
         width: 100%;
@@ -180,6 +184,13 @@ const colorOfTheDay = SKULL_COLORS[2]; // blog posts are always blue
           </div>
         </header>
 
+        {post.data.updated && (
+          <p>
+            <small class="post-updated">
+              <i>Updated {format(post.data.updated)}</i>
+            </small>
+          </p>
+        )}
         <div itemprop="articleBody">
           <slot />
         </div>

@@ -2,6 +2,8 @@
 title: The End of Canvas-based design
 description: Or, how WYSIWYG was not the future Millennials were promised.
 pubDate: 2026-12-25
+updated: 2027-01-01
+img: /assets/posts/canvas-based-design/platos-cave.jpg
 categories: ["design"]
 ---
 
@@ -28,9 +30,7 @@ Statistically, this was probably _your_ main WYSIWYG experience, too, since Word
 
 The basic promise of WYSIWYG is to deliver a productive feedback loop when **editing documents.** And at that, it succeeds—you can mash buttons on your keyboard, and they appear here in the right order, and you can also throw in some basic headings and hyperlinks. But beyond that, trying to accomplish what the web is _actually_ capable of—that beautiful collision of animation, graphic design, and interactive interfaces—was futile.
 
-But I think it’s important to understand _why_ WYSIWYG can’t accomplish this (hint: it’s right there in the acronym), and we’ll come back to this after a comparison with canvas-based design.
-
-## Enter the Canvas
+## Gen I: The Canvas
 
 Realizing that we could produce better websites with better tooling, folks set out to create the web’s first proper tools (because up till now, the web relied on Photoshop and the [necromanced corpse of Macromedia](https://www.youtube.com/watch?v=5Xhs11FMI0w)). In 2010, [Sketch](<https://en.wikipedia.org/wiki/Sketch_(software)>) was released, and almost overnight transformed web development with the ability to design an entire application flow on an infinite canvas, and reuse assets between screens like you could in code. **But without any real functionality** (which is an important point we’ll come back to). However, when paired with [InVision](https://www.fastcompany.com/91069936/why-invision-failed), any Sketch design could cheaply _simulate_ functionality with click-through previews, which was good enough.
 
@@ -43,54 +43,53 @@ This was a _huge_ speedup in productivity that can’t be overstated. Now with m
 
 Along came [Figma](https://en.wikipedia.org/wiki/Figma) in 2016 which just mashed Sketch + InVision together, and added multiplayer collaboration, and cross-platform support (Sketch was [originally macOS-only](https://www.sketch.com/blog/part-of-your-world-why-we-re-proud-to-build-a-truly-native-mac-app/), and required designers to share files back-and-forth, which went about as well as you can imagine with filenames like `final-final-v2-v2-final (2).sketch`). But aside from many quality-of-life improvements, Figma still kept the same overarching approach of the “infinite canvas” whiteboarding approach Sketch had.
 
+This shift felt like a speedup, but it really just shortened the feedback loop for **pixel designs** which used to sit at the end of the process, and could now be at the beginning. But it’s important to not mistake optimizing one feedback loop, for progress. The reality was the overall production method hadn’t changed, we could just get meaningful alignment on direction, and visualize the finished product at the beginning so the goal became clearer.
+
 …And believe it or not, we’re back in present day already! That’s right—for the the past 16 years and counting, infinite canvas design dominated the web design landscape. Which, if you’re keeping score, is still _Gen I_ of web development tooling. We just… kinda… took our first idea and ran with it (kinda like outdated web design used to do).
 
-“Wait—what about all the other stuff released in the 2010s?” Do you mean these, perchance? (“Do not cite the Deep Magic to me, I was there when it was written”, etc.)
+## Gen II: AI?
 
-| Name        | Year | Description                                                                      |
-| :---------- | :--- | :------------------------------------------------------------------------------- |
-| Balsamiq    | 2008 | (Canvas) Sketch but your designs are all in Comic Sans.                          |
-| Squarespace | 2010 | (WYSIWYG) WordPress with worse WYSIWYG.                                          |
-| Webflow     | 2013 | (WYSIWYG) WordPress with better WYSIWYG.                                         |
-| Zeplin      | 2014 | (Unrelated) You’re a designer that doesn’t want to talk to your idiot chud devs. |
-| Framer      | 2014 | (Canvas) Sketch but for individual interactions instead of full pages.           |
-| zeroheight  | 2015 | (Unrelated) Pay money to keep your undocumented design system undocumented.      |
-| Storybook   | 2016 | (Unrelated) Auto-assemble React/Vue/Svelte components into a microsite.          |
-| Adobe XD    | 2016 | (Canvas) lol. lmao, even.                                                        |
-| Anima       | 2017 | (Canvas) Tries to hallucinate code from a Figma file.                            |
-| Penpot      | 2021 | (Canvas) Figma but free.                                                         |
-| Paper       | 2025 | (Canvas) Figma with code jammed into the layers.                                 |
+From a historic perspective, we only made the following discoveries:
 
-I won’t list out all the AI-powered design tools of the past 2 years, which are just these same tired ideas, but _✨With AI™✨_.
+1. WYSIWYG: shortens the feedback loop for document editing
+2. Canvas: shortens the feedback loop for seeing the final static product, though we can _simulate_ some shallow functionality
 
-If you really squint at the infinite canvas idea, you’ll actually just see it’s WYSIWYG in a trenchcoat. Because revisiting the point from earlier, **it never really had functionality to begin with.** Merely the _illusion_ of functionality through some prototyping magic. But it wasn’t _really_ there, because you couldn’t see it. _You got what you saw_. You built a design with arbitrarily-placed rectangles, and text, and graphics, and—_surprise!_ you got rectangles, and text, and graphics. WYSIWYG.
+Which leaves all of the following feedback loops un-shortened, and in their original, painfully-expensive forms:
 
-But to transcend that limitation—to get that invisible functionality there—you’re going to need some things you don’t see.
+| Loop                                                                        | Description                                                                                                                                                                                                                                                                                                                          |
+| :-------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Greenfield**                                                              | How can we build something new from scratch, that doesn’t exist currently?                                                                                                                                                                                                                                                           |
+| **Design-to-code**<br />(sub-loop of Greenfield)                            | How can we generate code automatically from these designs? <br />_⚠️ dependent on canvas-based design—if that goes away, so does this_                                                                                                                                                                                               |
+| **Frameworks** /<br />**Rethink HTML+CSS+JS**<br />(sub-loop of Greenfield) | How can we make the underlying architecture that hasn’t fundamentally changed from the 1980s easier to work with (or replace it entirely)? This is already underway with frontend frameworks like React, or metaframeworks like Astro. But this research is still in its infancy, with no framework adopted into a web standard yet. |
+| **Versioning**                                                              | Starting from a working app, how can we improve some part of it, whether fixing bugs or adding functionality without breaking what’s there?                                                                                                                                                                                          |
+| **Design systems**                                                          | How can we take a production app with self-contradictions and multiple ways for users to accomplish the same goals, and make things consistent, as simple as possible, and reduce complexity for both users and design/eng teams?                                                                                                    |
+| **Holy grail** (“the whole shebang”)                                        | How can we reinvision the entire process from the ground-up, so all parts are faster?                                                                                                                                                                                                                                                |
 
-## WYSIWYG? or WYSI-only-part-of-reality?
+My problem with a lot of AI approaches like Claude Design, is they market it as a Holy Grail loop, yet they can’t even demo this happening, and despite the [AI-washing](https://en.wikipedia.org/wiki/AI_washing) of layoffs, [not a single one has proved AI can pull off the Holy Grail loop](https://www.forbes.com/councils/forbestechcouncil/2026/04/24/why-companies-regret-laying-off-workers-for-ai/). All of us want solutions, and if AI tools can provide it, great! But today, in 2026, the best we get is still AI companies not really understanding the details of how it is changing things, only vague platitudes about “the future” and “[how r****ded we are](https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html),” except all I see are [mediocre examples](https://www.youtube.com/watch?v=zhMp62XETj0) I don’t know what to do with.
 
-Back to the “what’s WYSIWYG missing” question: we can almost describe it as a form of [monism](https://en.wikipedia.org/wiki/Monism), or philosophy that mind and body are one thing. In fact, the two concepts are so closely-related, you could almost treat the terms as interchangeable (it’s hard to define monism without saying “what you see is what you get” in other ways). Of course, monism isn’t the only way to look at things! We also have [dualism](https://en.wikipedia.org/wiki/Mind%E2%80%93body_dualism), the belief of the body and mind (or spirit) as two separate things (or [Ha and Ka](https://www.ign.com/articles/2019/11/12/death-strandings-buzzwords-explained) for the Kojima fans). Just as dualistic Western philosophy doesn’t make sense through a monistic lens, maybe websites don’t always make sense through a WYSIWYG lens, either. Not that one is better than the other. But just in the sense that if certain frameworks stop serving us, we can always replace them with alternatives.
+So is Gen II of tooling AI? Maybe, maybe not, but it either has to _solve_ the Holy Grail loop, or take a step back and solve _a single feedback loop_. Strip away all the fearmongering and empty hype, and it’s only given us it can partially speed up the Greenfield loop in the form of vibe coding, but it has tradeoffs, such as [major security issues](https://www.wired.com/story/thousands-of-vibe-coded-apps-expose-corporate-and-personal-data-on-the-open-web/).
 
-Whether the idea of “website” is truly dualistic or not is not important. The reality is just that WYSIWYG loses much of its multi-dimensional, interactive, animated, time-bound properties. As does translating them into canvas-based design tooling. Back in the Renaissance, we perfected projecting a 3D object onto a 2D canvas through the trickery of [forced perspective](<https://en.wikipedia.org/wiki/Perspective_(graphical)#Renaissance>). But that didn’t replace the art of sculpture, nor did it ever pretend it was always the source of truth all along.
+## So what is Gen II then?
 
-<figure><img alt="Illustration of Vermeer’s “perspective machine,” a frame with a grid of strings that the artist can look through at a person sitting. This helps them translate the grid into a grid on the paper for more accurate projection." src="/assets/posts/the-end-of-canvas-based-design/vermeer-perspective.jpg" width="1000" height="895" /><figcaption>Canvas-based design in some sense is like capturing someone’s likeness in a 2D portrait. While it’s great for capturing a snapshot in time, we’d be foolish to pretend the canvas can move, breathe, and interact like the original person could.</figcaption></figure>
+So in order to predict what comes next after the canvas, we have to decide whether or not the canvas is an evolutionary dead end. Was this just an experiment? Or a foundation for the future? Let me make an argument for it being a dead end, if you’ll allow some silly philosophizing.
 
-Now, when we remember _why_ we started with canvas based design, the “lossiness” of it all _was the point_. We were _intentionally_ throwing away the deeper layers in order to “sketch” faster (hence Sketch’s name). But after 16 years, the original context and history was lost, and we’ve started to pretend the canvas was the [platonic original](https://en.wikipedia.org/wiki/Allegory_of_the_cave), when it’s only ever been a shadow.
+### The canvas is a dead end
 
-<figure><img alt="Plato’s cave, but where the objects are labeled “HTML + CSS + JS,” and the viewers looking at the shadows cast are saying “WYSIWYG”" src="/assets/posts/the-end-of-canvas-based-design/platos-cave.jpg" /></figure>
+Remember that WYSIWYG speeds up the feedback loop for document editing, and the canvas speeds up the feedback loop for design previewing, but neither ended up fundamentally changing the entire software delivery process. The reason _why_ the canvas sped one feedback loop up was actually a hidden tradeoff in disguise: it’s faster when you throw the HTML+CSS+JS away… but then you threw the HTML+CSS+JS away. Skipping over steps in the beginning lead to faster “sketching” (hence Sketch’s name), but rearranging the steps doesn’t actually make the end goal closer—HTML+CSS+JS still have to fit in somewhere. It’s been 16 years, though, and as much as we’ve tried to make canvas the [platonic original](https://en.wikipedia.org/wiki/Allegory_of_the_cave), it’s only ever been a shadow, it’s led to the following issues:
 
-“So, then, are HTML + CSS + JS the ideal forms to work in?” Of course not. We wouldn’t have had the last 16 years of canvas-based design if those always worked from day 1. Most folks don’t even remember the “[design in the browser](https://vanseodesign.com/web-design/design-in-the-browser/)” movement from the early 2010s. Because it was stupid. Everyone hated it. But that aside, we seem to be caught in this awkward cycle between 2 hard truths, with most tools for the past 16 years finding themselves on a spectrum between:
+1. Engineers have to **educate** designers on what is expensive to build, and when designers don’t listen, they spend more time building it
+2. Designers produce **inconsistent UI** due to limitations in their canvas software (100 grays, conflicting components, etc.)
+3. Designers spend more time **re-importing prod** into the canvas when development happens outside it
 
-1. HTML + CSS + JS are the true forms of the web, but are so complex they must be dealt with directly (i.e. coded)
-2. Flattening websites into a 2D design canvas makes them easier to reason about and ideate on, however, it’s a one-way transformation that can’t be reversed back into a functioning product (even [Figma Sites](https://help.figma.com/hc/en-us/articles/45691199003799-Figma-Sites-beta-coming-to-a-close) was a failed attempt)
+All of these happen because the canvas never was _the real thing,_ it was only ever a simulation. But how can we start manipulating the real thing again?
 
-So what’s the solution, then? Just keep ping-ponging back-and-forth along this 1D continuum? Let’s explore 3 possible alternatives.
+<figure><img alt="Plato’s cave, but where the objects are labeled “HTML + CSS + JS,” and the viewers looking at the shadows cast are saying “canvas”" src="/assets/posts/the-end-of-canvas-based-design/platos-cave.jpg" /></figure>
 
-<figure><img alt="Screenshot of Firefox’s 3D view" src="/assets/posts/the-end-of-canvas-based-design/firefox-3d.jpg" /><figcaption>“Of course! It’s all so simple—we just need to make websites 3D!” “…wait, what? Firefox already did that in 2012?”</figcaption></figure>
+That, I think, is what Gen II of web tooling is going to take _one step back, two steps forward_ to solve some of these deep-rooted problems.
 
-## i. HTML + CSS + JS get a new frontend
+## i. keep HTML+CSS+JS, but erase the learning curve
 
-This is one of the lanes of research that _some_ (not all) newer AI-powered platforms are trying to solve: banishing the languages of the web to the shadows, and giving you a new interface to never have to see them or know they exist ever again. Now, mind you, there have been a flood of slop generators over 2025–2026 that don’t contribute any new ideas to the mix, rather, are just the same old tired ideas with an MCP server duct taped on. But amidst the slop are a few new ideas which are a bit more nuanced, and thoughtful, about their approach, albeit harder to notice.
+This is one of the lanes of research that _some_ (not all) newer AI-powered platforms are trying to solve: keeping the internet’s 1980s architecture, but allowing anyone to “edit” them visually without having to learn syntax or programming at all for that matter. Now, mind you, there have been a flood of slop generators over 2025–2026 that don’t contribute any new ideas to the mix, rather, are just the same old tired ideas with an MCP server duct taped on. But amidst the slop are a few new ideas which are a bit more nuanced, and thoughtful, about their approach, albeit harder to notice.
 
 [wonder.design](https://wonder.design) is one such attempt—they treat a code repository as the honest-to-god source of truth, rather than a proprietary design format. And though they aren’t the first ones to _try_ and do this, they’re the first ones that convince us it’s achievable. Further, they’ve done a good job of “tricking” users into believing it’s the same canvas tool they’ve been using, which is a stroke of genius. But under the hood, it is so philosophically different from Figma, it’s dishonest to put it in the same bucket as what preceded it.
 
@@ -98,11 +97,13 @@ This is one of the lanes of research that _some_ (not all) newer AI-powered plat
 
 I’m not affiliated with wonder.design, and I’m not placing all my bets on this specific iteration succeeding, but I think _this philosophy_—code is the source of truth, and the tool simply translates it and transforms it—could potentially be what the 2nd gen version of web tooling looks like.
 
-## ii. Flash 2.0, except Steve Jobs can’t stop us this time
+## ii. replace HTML+CSS+JS with something cooler
 
-OK, granted, this is coming fresh off of watching hbomberguy’s [love letter to Flash](https://www.youtube.com/watch?v=5Xhs11FMI0w), and having Tom MacWright’s 2020 post “[A clean start for the web](https://macwright.com/2020/08/22/clean-starts-for-the-web.html)” constantly front-of-mind. But put on your tinfoil hat with me:
+_A.K.A. Flash 2.0, except Steve Jobs can’t stop us this time._
 
-1. Flash wasn’t actually killed to make the web better, it was [killed to settle a personal vendetta](https://www.youtube.com/watch?v=5Xhs11FMI0w&t=11619s). The security issues could have been solved, since the [Ruffle OSS project solved them](https://ruffle.rs/), and the accessibility issues could have been solved, too, because screen readers can work on video games and native applications. [2AdvancedStudios](https://www.webdesignmuseum.org/exhibitions/2advanced-studios) would still be around, and we’d be back in the good timeline.
+OK, granted, this is coming fresh off of watching hbomberguy’s [love letter to Flash](https://www.youtube.com/watch?v=5Xhs11FMI0w), and having Tom MacWright’s 2020 post “[A clean start for the web](https://macwright.com/2020/08/22/clean-starts-for-the-web.html)” constantly front-of-mind. But put on your tinfoil hat with me, and let me make an argument “Flash 2.0 could be a better future for the web, actually:”
+
+1. Flash wasn’t killed to make the web better, it was [to settle a personal vendetta](https://www.youtube.com/watch?v=5Xhs11FMI0w&t=11619s). The security issues could have been solved ([the Ruffle project solved them!](https://ruffle.rs/)), and the accessibility issues could have been solved, too, because screen readers can work on video games and native applications. [2AdvancedStudios](https://www.webdesignmuseum.org/exhibitions/2advanced-studios) would still be around, and we’d be back in the good timeline.
 2. HTML + CSS were [DSLs](https://en.wikipedia.org/wiki/General-purpose_programming_language#GPL_vs._DSL) invented for document editing, not rich interactive experiences. As such, any tools that have to downconvert to HTML + CSS become too complex to maintain for long (in the earlier section, I praised wonder.design for trying, but they have another 10 years to go before they’re out of the woods).
 3. Browsers have become too complex for the average team to reproduce, having to support 30+ years of historic behavior, and becoming more complex every year, that only monopolies and deep pocketed interests are able to make them (with lesser-funded efforts like [Brave](<https://en.wikipedia.org/wiki/Brave_(web_browser)#Reception>) and [Opera](<https://en.wikipedia.org/wiki/Opera_(company)#Controversies>) betraying user trust for dubious monetization practices).
 4. Lastly, the supposed “savior” of HTML + CSS was supposed to be a universal list of interactive elements that are known to users and screen readers—a sort of standardized SDK for web UI. But HTML5 decided to punt on universal controls like searchable comboboxes, usable calendars, native drag-and-drop, and just said “everybody needs to build their own wheels from scratch with custom elements.” All attempts like [Open UI](https://open-ui.org/) tried to create that universal list, eventually stall snd stagnate. No one’s coming to save us, there will never be a final, universal list of HTML components that handle core interactions. Historically, all governing bodies have thrown up their hands and said “y’all can’t make up your mind, so everything is custom now and forever.”
@@ -127,31 +128,19 @@ For documents with bog standard markup, this is more work, sure. But for everyth
 
 So all that to say: from this accessibility expert’s opinion, I believe with Flash 2.0 it would be every bit as accessible and inclusive as our current course of HTML + CSS.
 
-## iii. no, really, Universal UI is real, everyone before me is just stupid
+### iii: the visual future of the web is non-visual
 
-Just for the folks that think “Flash 2.0 is the real conspiracy theory,” this one’s for you. But it’s less of a proposal for what replaces canvas-based design, and more of a challenge to someone who can figure out what myself, and everyone before me couldn’t: why can’t you make universal UI work?
+In probably the least existing development, projects like Google’s [DESIGN.md](https://designmd.app/what-is-design-md) and [Design System Documentation Spec (DSDS)](https://designmd.app/what-is-design-md) attempt to save you from writing code… by writing non-code. At least for your design system and visual language. The thinking is: if you are using an agent to prompt, what is _the agent’s quickest feedback loop?_ (probably writing, though unconfirmed).
 
-Consider Brad Frost (Atomic Design)’s 2-month journey:
+This is a newer line of research compared to older projects like [Supernova](https://www.supernova.io/) and [Storybook](https://storybook.js.org/), which essentially just stack _canvases on canvases_. In other words, you have one layer of canvas that is your application flattened into 2D form (Sketch/Figma), and Supernova or Storybook is your design system on another 2D canvas, _just in a higher-plane_. The problem here is just you have more complexity, and you have _a lot_ of added infrastructure that transports code and design between these new layers.
 
-- [Jan 2024](https://bradfrost.com/blog/post/a-global-design-system/): “Let’s fix all the problems on the web! Who’s with me?”
-- [Mar 2024](https://bradfrost.com/blog/post/whats-next-for-a-global-design-system/): “…wait I now realize why this hasn’t been done before”
-- Apr 2024 (and beyond): _radio silence_
+_Note: there’s a LOT behind these opinions, probably deserving of another blog post I should write, but they’re condensed thoughts coming from me [having built these infrastructure layers for years](http://terrazzo.app/)._
 
-I _am_ picking on Brad a little bit, because I don’t really know how you have been doing this for this long, and not have been thinking about this the entire time. But to his credit, learning in public is shareable, and nobody learned a thing from the dozens of blog posts I never wrote.
+But the markdown-based approach of DESIGN.md and DSDS is an answer to the problem I posed earlier of AI tools _not delivering impressive results_. These approaches ask “what if all we needed was just describing the canvas, in a way that agents can see?” What if AI can use markdown like The Force?
 
-But I digress. Let’s assume you succeeded where neither Brad nor the [Open UI W3C Community Group](https://open-ui.org/) have yet, and really did make the one design system To Rule Them All. Here are the immediate problems you’d have to solve:
+<figure><img src="/assets/posts/the-end-of-canvas-based-design/luke-blindfolded.jpg" alt="Luke Skywalker with his helmet on in “A New Hope”" /><figcaption>“Use markdown, Luke”</figcaption></figure>
 
-1. **Delivery.** React is still not a web standard, and has [a long line of detractors](https://infrequently.org/2024/11/if-not-react-then-what/). How can it be ported to all historic and new web projects? (Assuming this isn’t updating the HTML spec—your design system would have to be as successful and ubiquitous as jQuery was at its height, to influence the existing standards the way jQuery did).
-2. **Design tooling.** If everyone is building using the same design system, what does that next version of tooling look like? Does it fit into Figma’s existing mental models, or is something new required? (and we can’t know this without understanding _why_ this universal design system works)
-3. **Translation with native apps.** This is not merely an academic exercise; a universal web design system has to understand how to translate to and from native elements. There are some concepts that are platform-specific. Links open in a **browser**, there is not a native equivalent. File operations happen in **native,** where the web has no such concept. Sure there’s overlap, but enough difference that presents a problem. Navigating this is important, with native apps still having explicit and implicit embedded webviews and whatnot.
-
-<figure><img src="/assets/posts/the-end-of-canvas-based-design/fairies.jpg" width="1446" height="1092" alt="Mr. Crocker from The Fairly OddParents, screaming" /><figcaption>“Universal UI is real!” you scream. No one believes you.</figcaption></figure>
-
-A strong opinion I have, that is probably not spelled out in many places, is **one of the biggest barriers to a universal design system is the syntax.** Or the “packaging,” if you’d rather. From Twitter Bootstrap, to alternative JS frameworks, to Tailwind, we’ve been trying to recreate the lower-level elements of a design system for quite some time. And for each tool that gains some modicum of popularity, there are just as many, if not more, detractors that pray for its downfall based on “smell” alone. And again, that’s just for _part_ of a design system.
-
-A universal design system has to solve the hard problems while taking a “strawberry–kiwi approach.” When kiwifruits were introduced to Americans in the 1990s. Americans didn’t want something completely new, and rejected kiwi flavor on its own. But when Snapple [paired it with a familiar flavor, strawberry](https://www.newyorker.com/magazine/2009/11/23/the-taste-makers), sales went through the roof. So a winning strategy here must be packaged and timed _perfectly_, or it’s doomed to fail. All of these challenges compound to make it an unsolved problem in web design.
-
-Solve it, and you could dethrone canvas-based design. But you _gotta solve it._
+Best case scenario: we solve the “Holy Grail” feedback loop, where we just type into prompts all day long and all our dreams come true. But a more likely scenario is this just solves part of the Greenfield loop of just generating better first drafts of everything, that humans go back and fix the code for future versions.
 
 ## How will the canvas die?
 
